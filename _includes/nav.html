@@ -11,11 +11,7 @@
 
     <a class="navbar-brand js-scroll-trigger" href="{{ site.baseurl }}/">
       {%- if site.logo -%}
-        {% assign nav_logo = site.logo.path %}
-        {% if page.url == "/contact/" or page.url == "/privacy-statement/" or page.url == "/data-sharing-agreement/" or page.url == "/legal/" %}
-          {% assign nav_logo = site.logo.path_dark %}
-        {% endif %}
-        <img src="{{ nav_logo | relative_url }}" alt="{{ site.title }}">
+        <img src="{{ site.logo.path | relative_url }}" alt="{{ site.logo.alt | default: site.title }}">
       {%- else -%}
         <span class="site-title">{{ site.title }}</span>
       {%- endif -%}

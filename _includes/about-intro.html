@@ -1,0 +1,18 @@
+<!-- About Us (standalone, navy) -->
+{% assign about = site.data.sitetext.about %}
+<section class="page-section lb-about-intro" id="about">
+  <div class="container">
+    <div class="lb-about-intro__inner">
+      <p class="lb-eyebrow">{{ about.title }}</p>
+      {% if include.page_heading %}
+      <h1 class="lb-about-intro__heading">{{ about.heading }}</h1>
+      {% else %}
+      <h2 class="lb-about-intro__heading">{{ about.heading }}</h2>
+      {% endif %}
+      {% for para in about.intro %}
+      <p class="lb-about-intro__text">{{ para }}</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<!-- End About Us -->

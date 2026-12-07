@@ -1,47 +1,52 @@
-<!-- 
- hero.html 
- -->
-<header class="hero" id="{{ site.data.sitetext.about.section | default: 'hero' }}" aria-label="Hero Section">
+<!-- hero.html : full-bleed cover -->
+{% assign hero = site.data.sitetext.header %}
+<header class="hero hero--cover" id="hero" aria-label="Introduction"
+        style="--hero-image: url('{{ hero.image | relative_url }}'); --hero-image-mobile: url('{{ hero.image_mobile | default: hero.image | relative_url }}');">
+  <div class="hero__media" role="img" aria-label="{{ hero.image_alt }}"></div>
+
   <div class="container">
-    <div class="hero-content">
+    <div class="hero-text-container">
+      {%- if hero.eyebrow -%}
+      <p class="hero-eyebrow"><span class="hero-eyebrow__dot" aria-hidden="true"></span>{{ hero.eyebrow }}</p>
+      {%- endif -%}
 
-      <!-- LEFT: Text -->
-      <div class="hero-text-container">
-        {%- if site.data.sitetext.header.title -%}
-          <h1 class="section-heading">{{ site.data.sitetext.header.title }}</h1>
-        {%- endif -%}
+      <h1 class="hero-title">
+        {{ hero.title }}
+        {%- if hero.title_accent %} <span class="hero-title__accent">{{ hero.title_accent }}</span>{% endif %}
+      </h1>
 
-        {%- if site.data.sitetext.header.text -%}
-          <p class="hero-subheading">{{ site.data.sitetext.header.text }}</p>
-        {%- endif -%}
+      {%- if hero.text -%}
+      <p class="hero-subheading">{{ hero.text }}</p>
+      {%- endif -%}
 
-        {%- if site.data.sitetext.header.highlights -%}
-        <div class="hero-highlights">
-          {%- for item in site.data.sitetext.header.highlights -%}
-            <div class="highlight-item">
-              <i class="{{ item.icon }}"></i>
-              <span>{{ item.title }}</span>
-            </div>
-            {%- unless forloop.last -%}
-              <span class="highlight-divider"></span>
-            {%- endunless -%}
-          {%- endfor -%}
-        </div>
-        {%- endif -%}
-
-        <div class="hero-buttons">
-          <a class="btn btn-primary btn-preapproval" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-whatsapp" aria-hidden="true"></i> Start My Free Pre-Approval
-          </a>
-          <a class="btn btn-outline" href="tel:{{ site.contact.phone_intl }}">
-            <i class="fas fa-phone" aria-hidden="true"></i> Speak to an Expert
-          </a>
-        </div>
+      <div class="hero-buttons">
+        <a class="btn btn-primary btn-preapproval" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Start My Free Pre-Approval
+        </a>
+        {% comment %} Phone button hidden for now; remove this comment tag to show it again.
+        <a class="btn hero-btn-call" href="tel:{{ site.contact.phone_intl }}">
+          <i class="fas fa-phone" aria-hidden="true"></i> {{ site.contact.phone }}
+        </a>
+        {% endcomment %}
       </div>
 
-      <!-- RIGHT: Image -->
-      <div class="hero-image-container" role="img" aria-label="Happy homeowners holding the keys to their new home" style="background-image: url('{{ site.data.sitetext.header.image | relative_url }}')"></div>
-
+      {% comment %} Trust points hidden for now; remove this comment tag to show them again.
+      {%- if hero.highlights -%}
+      <ul class="hero-trust">
+        {%- for item in hero.highlights -%}
+        <li><i class="fas fa-check-circle" aria-hidden="true"></i>{{ item.title }}</li>
+        {%- endfor -%}
+      </ul>
+      {%- endif -%}
+      {% endcomment %}
     </div>
+
+    <a class="hero-card hero-card--contact" href="tel:{{ site.contact.phone_intl }}">
+      <span class="hero-card__avatar">
+        <img src="{{ site.contact.photo | relative_url }}" alt="" onerror="this.remove()">
+        KA
+      </span>
+      <span><small>Speak to {{ site.contact.name | split: ' ' | first }}</small><strong>{{ site.contact.phone }}</strong></span>
+    </a>
   </div>
 </header>

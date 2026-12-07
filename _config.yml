@@ -21,24 +21,42 @@ webserver_headers:
   - - Access-Control-Allow-Methods
     - GET, OPTIONS, HEAD
 
-# Replace these two files with the final Legacy Bonds logo artwork
-# (white version for dark backgrounds, dark version for light pages).
+# Generated from the client's legacy-bonds-logo.png:
+# logo-dark.png = full colour (light backgrounds), logo-white.png = grey parts in white (footer).
 logo:
-  path: /assets/img/logo/logo-white.svg
-  path_dark: /assets/img/logo/logo-dark.svg
+  path: /assets/img/logo/logo-dark.png
+  path_light: /assets/img/logo/logo-white.png
   alt: Legacy Bonds
 
 social_image: /assets/img/social/social_916x509.jpg
 
 exclude:
   - node_modules
-  - webpack-config.js
+  - webpack.config.js
   - package.json
   - package-lock.json
+  - README.md
   - design
   - design/**
   - scratch
   - scratch/**
+  # Source files kept in the repo but not used by the live site (keeps the upload small)
+  - assets/CNAME
+  - assets/img/portfolio
+  - assets/img/team/office-hours.png
+  - assets/img/team/office-hours_blue.png
+  - assets/img/hero/hero-box.jpg
+  - assets/img/hero/hero-box-focus.jpg
+  - assets/img/hero/hero-girls-dancing.png
+  - assets/img/services/steps.png
+  - assets/img/services/stepsdudemax.png
+  - assets/img/services/dragon-scales.png
+  - assets/img/services/diagonal-stripes.svg
+  - assets/img/services/subtle-prism.png
+
+# Dotfiles are skipped by default; .htaccess must be uploaded (404 page on Apache/xneelo)
+include:
+  - .htaccess
 
 group: evo Home Loans
 powered_by_url: https://evohomeloans.co.za
@@ -46,7 +64,7 @@ powered_by_url: https://evohomeloans.co.za
 company: Legacy Bonds
 
 holding_page:
-  enabled: false
+  enabled: true
   mode: construction # construction or unavailable
 
 contact:

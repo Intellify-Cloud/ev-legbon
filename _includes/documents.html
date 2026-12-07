@@ -23,16 +23,10 @@
     <div class="lb-docs__panel{% if forloop.first %} is-active{% endif %}" role="tabpanel"
          id="docs-panel-{{ group.id }}" aria-labelledby="docs-tab-{{ group.id }}"{% unless forloop.first %} hidden{% endunless %}>
       <h3 class="lb-docs__panel-title"><i class="{{ group.icon }}" aria-hidden="true"></i> {{ group.title }}</h3>
-      <ul class="lb-checklist lb-checklist--cols">
+      {% assign rows = group.items.size | plus: 1 | divided_by: 2 %}
+      <ul class="lb-checklist lb-checklist--split" style="--rows: {{ rows }};">
         {% for item in group.items %}
-        <li>
-          <i class="fas fa-check" aria-hidden="true"></i>
-          {% if item contains "consent form" %}
-          <span>{{ item }} &ndash; <a href="{{ site.consent_form | relative_url }}" download>download it here</a></span>
-          {% else %}
-          <span>{{ item }}</span>
-          {% endif %}
-        </li>
+        <li><i class="fas fa-check" aria-hidden="true"></i><span>{{ item }}</span></li>
         {% endfor %}
       </ul>
     </div>

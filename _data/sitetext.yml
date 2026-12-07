@@ -1,20 +1,21 @@
 header:
-  title: "Your home loan, done right."
-  text: "Buying a home is one of the biggest financial decisions you'll make. With over 20 years of banking and credit experience, we compare offers from multiple banks and negotiate on your behalf, so you get the best possible deal."
-  image: "/assets/img/hero/hero-box-focus.jpg?v=20261207"
+  title: "Your home loan,"
+  title_accent: "done right."
+  text: "With over 20 years of banking and credit experience, we compare offers from multiple banks and negotiate on your behalf, so you get the best possible deal."
+  image: "/assets/img/hero/hero-cover.jpg?v=20261207"
+  image_mobile: "/assets/img/hero/hero-cover-mobile.jpg?v=20261207"
+  image_alt: "Two young women dancing and playing guitar in their new home"
   highlights:
-    - title: "20+ years banking expertise"
-      icon: "fas fa-award"
+    - title: "20+ years banking & credit expertise"
     - title: "Multiple banks, one application"
-      icon: "fas fa-university"
-    - title: "Free service"
-      icon: "fas fa-hand-holding-heart"
+    - title: "Free bond origination service"
 
 holding_page:
   construction:
-    title: "Site coming soon"
-    text: "We are getting everything ready. Please check back shortly."
-    contact_text: "For urgent enquiries, contact Keanon at Keanon@legacybonds.co.za or 081 481 4388"
+    title: "Our new website is coming soon"
+    text: "Legacy Bonds is getting everything ready. Your home loan, done right."
+    contact_text: "In the meantime, you can still start your free home loan pre-approval with Keanon."
+    show_contact: true
   unavailable:
     label: "Offline..."
     title: "Site temporarily unavailable"
@@ -49,7 +50,6 @@ documents:
         - "Latest 3 months' bank statements (account where your salary is deposited)"
         - "Contact phone number"
         - "Email address"
-        - "Signed evo consent form"
         - "OTP / Offer to Purchase (if a property has already been identified)"
     - id: joint
       title: "Joint Applicants"
@@ -62,7 +62,6 @@ documents:
         - "Divorce decree / settlement (if either applicant was previously married)"
         - "Contact phone number"
         - "Email address"
-        - "Signed evo consent form"
         - "OTP / Offer to Purchase (if a property has already been identified)"
     - id: self-employed
       title: "Self-Employed"
@@ -78,7 +77,6 @@ documents:
         - "Accountant's letter (confirming income and business viability)"
         - "Contact phone number"
         - "Email address"
-        - "Signed evo consent form"
         - "OTP / Offer to Purchase (if a property has already been identified)"
     - id: commission
       title: "Commission Earner"
@@ -89,7 +87,6 @@ documents:
         - "Latest 6 months' bank statements"
         - "Contact phone number"
         - "Email address"
-        - "Signed evo consent form"
         - "OTP / Offer to Purchase (if a property has already been identified)"
 
 calculators:

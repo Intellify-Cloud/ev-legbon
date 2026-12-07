@@ -31,10 +31,11 @@
 @import "layout/testimonials";
 @import "layout/faq";
 @import "layout/textblock";
-@import "layout/about";
+// @import "layout/about"; // old About markup, replaced by layout/legacy
 @import "layout/error-page";
 @import "layout/holding-page";
 @import "layout/legacy";
+@import "layout/card-widths"; // keep last: shared 750px card width
 
 // 5. Global body styles
 html,

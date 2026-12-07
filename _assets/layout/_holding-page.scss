@@ -66,3 +66,31 @@
   color: #1b3349;
   font-weight: 600;
 }
+
+// Contact actions (Legacy Bonds)
+.holding-page__actions {
+  margin-top: 1.5rem;
+}
+
+.holding-page__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.25rem;
+
+  a {
+    color: $brand-grey;
+    font-weight: 600;
+    text-decoration: none;
+
+    i {
+      color: $secondary;
+      margin-right: 0.3rem;
+    }
+
+    &:hover {
+      color: darken($secondary, 14%);
+    }
+  }
+}

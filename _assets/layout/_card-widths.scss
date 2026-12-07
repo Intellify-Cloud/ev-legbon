@@ -1,0 +1,70 @@
+// ======================================================
+// layout/_card-widths.scss
+// One width for every card on the site:
+//  - a single card is at most $card-width wide, centred
+//  - a row of 3 cards spans $card-width from the outer edge
+//    of the left card to the outer edge of the right card
+// Loaded last so it wins over the older per-section widths.
+// ======================================================
+
+$card-width: 1100px; // desktop max width for cards
+$card-row-gap: 2rem;
+
+@mixin card-width {
+  width: 100%;
+  max-width: $card-width;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+// Sections whose inner box was capped at 1100px including padding:
+// widen them so the cards themselves can reach $card-width.
+.calculators .container,
+#home-loan-faq .container,
+.next-steps .next-steps__inner {
+  max-width: $card-width + 30px; // + side gutters
+}
+
+// ── Single cards ───────────────────────────────────
+.services-deck .services-deck__row--content, // process: photo + steps
+.lb-docs .lb-docs__panel,                     // documents checklist
+.lb-profile,                                  // Keanon's profile card
+.lb-cta-band,                                 // "Ready to find the right deal?"
+.next-steps .next-steps__content,             // "Every step starts somewhere"
+#home-loan-faq .faq-item,                     // each FAQ question
+.office-hours-card,                           // contact page
+.contact-prequalify,                          // contact page CTA
+.calculator-frame {                           // calculator pages
+  @include card-width;
+}
+
+// FAQ cards sit inside a Bootstrap column; let the column hold full-width cards
+#home-loan-faq .col-lg-10 {
+  flex: 0 0 100%;
+  max-width: $card-width + 30px; // + column gutters
+}
+
+// ── Rows of 3 cards ────────────────────────────────
+.calculators .calculators-grid,   // home: 3 calculators
+.lb-about .lb-about__grid,        // home: 2 cards + "What you get"
+.quick-actions,                   // contact: phone / email / WhatsApp
+.calculator-faq .calculator-faq__grid { // calculator pages: questions
+  @include card-width;
+  gap: $card-row-gap;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+// On phones the 3-card rows stack (each card is then a single card)
+@media (max-width: 767px) {
+  .calculators .calculators-grid,
+  .lb-about .lb-about__grid,
+  .calculator-faq .calculator-faq__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Contact page: space between the quick-action tiles and the profile card
+.contact-section .lb-profile {
+  margin-top: 2rem;
+}

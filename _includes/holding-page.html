@@ -14,5 +14,16 @@
     {% if holding_copy.contact_text %}
       <p class="holding-page__contact">{{ holding_copy.contact_text }}</p>
     {% endif %}
+    {% if holding_copy.show_contact %}
+      <div class="holding-page__actions">
+        <a class="btn btn-primary btn-preapproval" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Start My Free Pre-Approval
+        </a>
+      </div>
+      <p class="holding-page__links">
+        <a href="tel:{{ site.contact.phone_intl }}"><i class="fas fa-phone" aria-hidden="true"></i> {{ site.contact.phone }}</a>
+        <a href="mailto:{{ site.contact.email }}"><i class="fas fa-envelope" aria-hidden="true"></i> {{ site.contact.email }}</a>
+      </p>
+    {% endif %}
   </section>
 </main>

@@ -6,4 +6,6 @@ background: gray
 permalink: /about/
 ---
 
-{% include about.html page_heading=true %}
+{% include about-intro.html page_heading=true %}
+
+{% include about.html %}

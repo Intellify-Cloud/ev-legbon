@@ -1,0 +1,35 @@
+<!-- Services -->
+<section class="services-deck page-section" id="{{ site.data.sitetext.services.section | default: "services" }}">
+  <div class="services-deck__inner">
+    <div class="services-deck__row services-deck__row--title">
+      <h2>{{ site.data.sitetext.services.title | default: "How the home loan process works" }}</h2>
+    </div>
+
+    <div class="services-deck__row services-deck__row--copy">
+      {% if site.data.sitetext.services.text %}
+      <p>{{ site.data.sitetext.services.text }}</p>
+      {% endif %}
+    </div>
+
+    <div class="services-deck__row services-deck__row--content">
+      <div class="services-deck__image-wrap">
+        <img src="{{ '/assets/img/services/steps.png' | relative_url }}" alt="Home loan process steps" class="services-deck__image">
+      </div>
+
+      <div class="services-deck__steps">
+        {% assign step_number = 1 %}
+        {% for step in site.data.sitetext.services.steps %}
+        <div class="services-deck__step">
+          <div class="services-deck__step-number">0{{ step_number }}</div>
+          <div class="services-deck__step-copy">
+            <h3>{{ step.title }}</h3>
+            <p>{{ step.copy }}</p>
+          </div>
+        </div>
+        {% assign step_number = step_number | plus: 1 %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+<!-- End Services -->

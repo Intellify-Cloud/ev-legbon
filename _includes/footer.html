@@ -1,0 +1,109 @@
+<footer id="footer">
+  <div class="container">
+    <div class="footer-content">
+  <!-- Brand -->
+  <div class="footer-brand">
+    <a href="{{ site.baseurl }}/" class="logo">
+      {% if site.logo.path %}
+        <img src="{{ site.logo.path | relative_url }}" alt="{{ site.title | escape }}">
+      {% else %}
+        <span class="site-title">{{ site.title }}</span>
+      {% endif %}
+    </a>
+  </div>
+
+  <!-- Quick Links -->
+  <div class="footer-links">
+    <h5>Quick Links</h5>
+    <ul>
+      {%- for link in site.data.navigation.nav -%}
+      <li>
+        {%- if link.url -%}
+          <a href="{{ link.url }}">{{ link.title }}</a>
+        {%- elsif link.section -%}
+          <a href="{{ site.baseurl }}/#{{ link.section }}">{{ link.title }}</a>
+        {%- else -%}
+          <a href="#">{{ link.title }}</a>
+        {%- endif -%}
+      </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+
+  <!-- Company Links -->
+  <div class="footer-links">
+    <h5>Company</h5>
+    <ul>
+      <li><a href="/privacy-statement/">Privacy Statement</a></li>
+      <li><a href="/data-sharing-agreement/">Data Sharing</a></li>
+      <li><a href="/legal/">Privacy Policy</a></li>
+    </ul>
+  </div>
+
+  <!-- Contact -->
+  <div class="footer-contact">
+    <h5>Get in Touch</h5>
+
+    <p class="footer-contact-name"><strong>{{ site.contact.name }}</strong><br>{{ site.contact.role }}</p>
+
+    <!-- Phone -->
+    <div class="contact-item">
+      <div class="icon"><i class="fas fa-phone" aria-hidden="true"></i></div>
+      <div class="info">
+        <a href="tel:{{ site.contact.phone_intl }}">
+          {{ site.contact.phone }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Email -->
+    <div class="contact-item">
+      <div class="icon"><i class="fas fa-envelope" aria-hidden="true"></i></div>
+      <div class="info">
+        <a href="mailto:{{ site.contact.email }}">
+          {{ site.contact.email }}
+        </a>
+      </div>
+    </div>
+
+    <!-- Social -->
+    <div class="social-icons">
+      <a href="https://api.whatsapp.com/send?phone={{ site.contact.whatsapp }}&text={{ site.contact.whatsapp_message }}"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+      {% if site.social.facebook %}
+      <a href="{{ site.social.facebook }}" target="_blank" rel="noopener noreferrer" aria-label="Legacy Bonds on Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      {% endif %}
+    </div>
+  </div>
+
+</div>
+
+<!-- Floating WhatsApp -->
+<div class="whatsapp-float">
+  <a href="https://api.whatsapp.com/send?phone={{ site.contact.whatsapp }}&text={{ site.contact.whatsapp_message }}"
+     target="_blank"
+     rel="noopener noreferrer"
+     aria-label="Chat with us on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+    <span class="tooltip">Chat with us</span>
+  </a>
+</div>
+
+<!-- Footer Bottom -->
+<div class="footer-bottom">
+  <div class="footer-bottom-grid">
+    <span>&copy; {{ 'now' | date: "%Y" }} {{ site.company }}. All rights reserved.</span>
+    <span>Powered by <a href="{{ site.powered_by_url }}" target="_blank" rel="noopener noreferrer">evo Home Loans</a></span>
+    <span>Website by <a href="https://intellify.co.za">Intellify.co.za</a></span>
+  </div>
+</div>
+
+  </div>
+
+</footer>

@@ -1,0 +1,71 @@
+baseurl: ""
+url: https://legacybonds.co.za
+locale: en_ZA
+
+title: Legacy Bonds
+business_name: Legacy Bonds
+service_area: South Africa
+email: Keanon@legacybonds.co.za
+description: Your home loan, done right. Legacy Bonds compares offers from multiple South African banks, negotiates on your behalf and helps you strengthen your credit profile, backed by over 20 years of banking and credit expertise.
+author: Legacy Bonds
+
+
+collections:
+  portfolio:
+
+markdown: kramdown
+
+webserver_headers:
+  - - Access-Control-Allow-Origin
+    - "*"
+  - - Access-Control-Allow-Methods
+    - GET, OPTIONS, HEAD
+
+# Replace these two files with the final Legacy Bonds logo artwork
+# (white version for dark backgrounds, dark version for light pages).
+logo:
+  path: /assets/img/logo/logo-white.svg
+  path_dark: /assets/img/logo/logo-dark.svg
+  alt: Legacy Bonds
+
+social_image: /assets/img/social/social_916x509.jpg
+
+exclude:
+  - node_modules
+  - webpack-config.js
+  - package.json
+  - package-lock.json
+  - design
+  - design/**
+  - scratch
+  - scratch/**
+
+group: evo Home Loans
+powered_by_url: https://evohomeloans.co.za
+
+company: Legacy Bonds
+
+holding_page:
+  enabled: false
+  mode: construction # construction or unavailable
+
+contact:
+  name: Keanon Apollos
+  role: Director & Bond Originator
+  phone: 081 481 4388
+  phone_intl: "+27814814388"
+  email: Keanon@legacybonds.co.za
+  whatsapp: "27814814388"
+  whatsapp_message: Hi%2C%20I%20would%20like%20to%20chat%20about%20a%20home%20loan.
+  preapproval_message: Hi%2C%20I%20would%20like%20to%20get%20started%20with%20a%20Free%20Pre-Approval
+  photo: /assets/img/team/keanon-apollos.jpg
+
+social:
+  facebook: https://www.facebook.com/profile.php?id=61596919097803
+
+# Place the evo consent form PDF at this path
+consent_form: /assets/docs/evo-consent-form.pdf
+
+address: South Africa
+
+broadsheetApiUrl: https://api.broadsheet.intellify.co.za

@@ -1,0 +1,64 @@
+<!-- Contact -->
+<section class="contact-section" id="{{ site.data.sitetext.contact.section | default: 'contact' }}">
+  <div class="contact-container contact-container--lean">
+
+    <div class="contact-hero">
+      <h1 class="contact-hero-heading">{{ site.data.sitetext.contact.title | default: "Contact Us" }}</h1>
+      <p class="contact-hero-subtext">{{ site.data.sitetext.contact.text | default: "We're here to help. First-time buyer or refinancing? We'll guide you through every step." }}</p>
+    </div>
+
+    <div class="contact-grid contact-grid--lean">
+      <div class="contact-left contact-left--full">
+        <div class="office-hours-card">
+          <span class="office-hours-decor" aria-hidden="true">
+            <i class="fas fa-clock"></i>
+          </span>
+          <h3 class="office-hours-heading">{{ site.data.sitetext.contact.office_hours.title | default: "Office Hours" }}</h3>
+          {% for line in site.data.sitetext.contact.office_hours.lines %}
+          <div class="office-hours-row">
+            {% assign parts = line | split: ":" %}
+            <div class="office-hours-icon">
+              {% if forloop.index == 1 %}
+                <i class="fas fa-calendar-check"></i>
+              {% elsif forloop.index == 2 %}
+                <i class="fas fa-calendar-xmark"></i>
+              {% else %}
+                <i class="fas fa-clock"></i>
+              {% endif %}
+            </div>
+            <div>
+              <span class="office-hours-label">{{ parts[0] }}</span>
+              <span class="office-hours-value">{{ parts[1] | remove_first: " " }}</span>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="quick-actions">
+          <a href="tel:{{ site.contact.phone_intl }}" class="quick-action-tile">
+            <i class="fas fa-phone"></i>
+            <span>{{ site.contact.phone }}</span>
+          </a>
+          <a href="mailto:{{ site.contact.email }}?subject=Home%20loan%20enquiry" class="quick-action-tile">
+            <i class="fas fa-envelope"></i>
+            <span>{{ site.contact.email }}</span>
+          </a>
+          <a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.whatsapp_message }}" target="_blank" rel="noopener noreferrer" class="quick-action-tile">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% include profile-card.html %}
+
+    <section class="contact-prequalify" aria-labelledby="contact-prequalify-heading">
+      <h2 id="contact-prequalify-heading">Ready to find the right deal?</h2>
+      <p>Send us a WhatsApp to start your free pre-approval. We'll tell you exactly which documents to send.</p>
+      <a class="btn btn-primary btn-xl btn-preapproval" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Start My Free Pre-Approval</a>
+      <p class="mt-3"><a href="/#documents">See what documents we need</a></p>
+    </section>
+  </div>
+</section>
+<!-- End Contact -->

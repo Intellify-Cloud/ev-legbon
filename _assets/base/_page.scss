@@ -1,0 +1,223 @@
+
+// -----------------------------
+// Typography
+// -----------------------------
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  font-family: $font-family-base;
+  line-height: 1.1;
+  margin-bottom: 0.618em;
+  color: $primary;
+}
+
+p {
+  font-family:   $p-font-family;
+  font-style:    $p-font-style;
+  font-weight:   $p-font-weight;
+  font-size:     $p-font-size;
+  line-height:   $p-line-height;
+  color: inherit;
+}
+
+// Base heading sizes – Mobile first
+h1 { font-size: clamp(2rem, 4vw, 3rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+h3 { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+h4 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+h5 { font-size: clamp(1.1rem, 1.8vw, 1.5rem); }
+h6 { font-size: 1rem; }
+
+// Typography: Responsive scaling aligned to project breakpoint system
+@media (min-width: $bp-sm) {
+  h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); }
+  h2 { font-size: clamp(2rem, 4vw, 2.75rem); }
+  h3 { font-size: clamp(1.65rem, 3vw, 2.25rem); }
+  h4 { font-size: clamp(1.35rem, 2.2vw, 1.75rem); }
+  h5 { font-size: clamp(1.15rem, 1.9vw, 1.5rem); }
+}
+
+@media (min-width: $bp-md) {
+  h1 { font-size: clamp(2.5rem, 5vw, 3.5rem); }
+  h2 { font-size: clamp(2.25rem, 4vw, 3rem); }
+  h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  h4 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
+  h5 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+}
+
+@media (min-width: $bp-lg) {
+  h1 { font-size: clamp(2.75rem, 3vw, 4rem); }
+  h2 { font-size: clamp(2.5rem, 2.5vw, 3.25rem); }
+  h3 { font-size: clamp(2rem, 2vw, 2.5rem); }
+  h4 { font-size: clamp(1.65rem, 1.8vw, 2.1rem); }
+  h5 { font-size: clamp(1.35rem, 1.5vw, 1.75rem); }
+}
+
+// -----------------------------
+// Page Sections
+// -----------------------------
+
+.page-section {
+  padding: 5rem 1.5rem;
+
+  h2.section-heading {
+    font-size: clamp(1.75rem, 5vw, 2.75rem);
+    margin-bottom: 0.8em;
+    margin-top: 0.25em;
+    font-family: $font-family-base;
+    color: $primary;
+  }
+
+  h3.section-subheading,
+  h3.textblock-subheading {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 400;
+    margin-bottom: 1em;
+    text-transform: none;
+    font-family: $font-family-base;
+    line-height: normal;
+  }
+}
+
+// Mobile phone sizes only (up to 767.98px)
+@media (max-width: 767.98px) {
+  .page-section {
+    line-height: normal;
+    
+    h2.section-heading {
+      line-height: normal;
+    }
+  }
+  
+  // Reset the global heading line-height on mobile
+  h1, h2, h3, h4, h5, h6 {
+    line-height: normal;
+  }
+  
+  .textblock-title p {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 6.18vw 0;
+  }
+}
+
+
+// -----------------------------
+// Custom Highlighting
+// -----------------------------
+
+::selection {
+  background: #c6f7ff;
+  text-shadow: none;
+}
+
+img::selection {
+  background: transparent;
+}
+
+// -----------------------------
+// Calculator Containers
+// -----------------------------
+
+.bond-calc,
+.transfer-calc,
+.amortisation-calc,
+.additional-payment-calc,
+.deposit-calc,
+.afford-calc {
+  width: 100%;
+  height: auto;
+}
+
+// --- Bond Calculator ---
+.bond-calc {
+  min-height: 100vh;
+}
+
+@media (max-width: 768px) {
+  .bond-calc {
+    min-height: 120vh;
+  }
+}
+
+@media (max-width: 440px) {
+  .bond-calc {
+    min-height: 150vh;
+  }
+}
+
+// --- Transfer Costs Calculator ---
+.transfer-calc {
+  min-height: 150vh;
+}
+
+@media (max-width: 768px), (max-width: 440px) {
+  .transfer-calc {
+    min-height: 270vh;
+  }
+}
+
+// --- Amortisation Calculator ---
+.amortisation-calc {
+  min-height: 90vh;
+}
+
+@media (max-width: 768px) {
+  .amortisation-calc {
+    min-height: 120vh;
+  }
+}
+
+@media (max-width: 440px) {
+  .amortisation-calc {
+    min-height: 150vh;
+  }
+}
+
+// --- Additional Payment Calculator ---
+.additional-payment-calc {
+  min-height: 110vh;
+}
+
+@media (max-width: 768px) {
+  .additional-payment-calc {
+    min-height: 130vh;
+  }
+}
+
+@media (max-width: 450px) {
+  .additional-payment-calc {
+    min-height: 200vh;
+  }
+}
+
+// --- Deposit Calculator ---
+.deposit-calc {
+  min-height: 120vh;
+}
+
+@media (max-width: 768px) {
+  .deposit-calc {
+    min-height: 130vh;
+  }
+}
+
+@media (max-width: 440px) {
+  .deposit-calc {
+    min-height: 175vh;
+  }
+}
+
+// --- Affordability Calculator ---
+.afford-calc {
+  min-height: 100vh;
+  max-height: unset;
+}
+
+@media (max-width: 768px) {
+  .afford-calc {
+    min-height: 115vh;
+  }
+}

@@ -1,0 +1,72 @@
+// ======================================================
+// base/_variables.scss
+// ======================================================
+
+// Restated Bootstrap Variables
+$gray-100: #e3f4f9;
+$gray-200: #e9ecef !default;
+$gray-300: #dee2e6 !default;
+$gray-400: #ced4da !default;
+$gray-500: #adb5bd !default;
+$gray-600: #868e96 !default;
+$gray-700: #495057 !default;
+$gray-800: #343a40 !default;
+$gray-900: #212529 !default;
+
+// Brand Colors
+$primary:        #3D4247; // Legacy Bonds charcoal / main text
+$secondary:      #1BB8DC; // Legacy Bonds cyan CTA tone
+$paper:          #F4F8FA; // cool off-white
+$teal:           #DDF2F8; // original blue-supportive panel tone
+$pink:           #E3F4F9; // promo cards
+$form-fill:      #F2FAFC; // form backgrounds
+$white:          #ffffff;
+$black:          #000000;
+$font-color-1:   $primary;
+$font-color-2:   #5B6470;
+
+// Breakpoints
+$bp-sm:          560px;
+$bp-md:          768px;
+$bp-lg:          1200px;
+
+// Layout
+$container-width: 1200px;
+$container-padding-mobile: 1rem;
+$container-padding-large-mobile: 1.5rem;
+$container-padding-tablet: 2rem;
+$container-padding-desktop: 2.5rem;
+
+// Spacing
+$gap-sm:         0.5rem;
+$gap-md:         1rem;
+$gap-lg:         1.5rem;
+$gap-xl:         2.5rem;
+
+// Borders
+$border-width:   3px;
+$border-radius:  20px;
+
+// Shadows
+$shadow-sm:      0 2px 6px rgba(0, 0, 0, 0.08);
+$shadow-md:      0 4px 12px rgba(0, 0, 0, 0.15);
+$shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.2);
+
+// Typography
+$font-family-base:   'Outfit', sans-serif;
+$font-size-base:     1rem;
+$line-height-base:   1.6;
+
+// Paragraph
+$p-font-family:      $font-family-base;
+$p-font-style:       normal;
+$p-font-weight:      400;
+$p-font-size:        16px;
+$p-line-height:      26px;
+
+// Images
+// $header-image:   "./img/logo.png";
+$contact-image:  "./img/contact.png";
+$asset-version:  "20260925";
+
+

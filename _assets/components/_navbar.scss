@@ -1,0 +1,352 @@
+// ======================================================
+// components/_navbar.scss
+// Golden-ratio proportioned, modern fixed navbar
+// Base unit: 1rem → ×1.618 scale
+// ======================================================
+
+// Golden ratio scale
+$gr-1: 1rem;        // 16px
+$gr-2: 1.618rem;    // 26px
+$gr-3: 2.618rem;    // 42px
+$gr-4: 4.236rem;    // 68px
+$gr-5: 6.572rem;    // 136px
+
+#mainNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+  padding: 0;
+  height: 88px;
+  z-index: 1030;
+  transition: transform 0.35s ease, opacity 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+
+  &.navbar-shrink {
+    background: transparent;
+    box-shadow: none;
+  }
+
+  &.nav-hidden {
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // Let Bootstrap handle the container layout
+  .container {
+    display: flex;
+    align-items: center;
+    width: min(100%, calc(1200px - 2rem));
+    max-width: 1157px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  // ── Brand ──────────────────────────────────────────
+  .navbar-brand {
+    @include heading-font;
+    color: $primary;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    padding: 0;
+    margin-right: $gr-2;
+
+    &:hover {
+      opacity: 0.82;
+      color: $secondary;
+    }
+
+    img {
+      height: 42px;
+      width: auto;
+      transition: height 0.35s ease;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(61, 66, 71, 0.06));
+    }
+  }
+
+  // ── Toggler — Bootstrap controls visibility ─────────
+  .navbar-toggler {
+    @include heading-font;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.55rem 1rem;
+    color: $white;
+    background-color: $secondary;
+    border: none;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+    margin-left: auto;
+
+    &:hover {
+      background-color: darken($secondary, 10%);
+      transform: translateY(-1px);
+    }
+
+    &:focus {
+      outline: 2px solid $secondary;
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    i { font-size: 1rem; }
+  }
+
+  // ── Nav links ──────────────────────────────────────
+  .navbar-collapse {
+    flex-grow: 1;
+  }
+
+  .navbar-nav {
+    @include heading-font;
+    align-items: center;
+    margin-left: auto;
+
+    .nav-item {
+      position: relative;
+
+      .nav-link {
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: rgba(255, 255, 255, 0.95);
+        padding: 0.75rem 0.9rem;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: color 0.2s ease, background-color 0.2s ease;
+        white-space: nowrap;
+        position: relative;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0.35rem;
+          left: 0.9rem;
+          right: 0.9rem;
+          height: 2px;
+          background-color: #ffffff;
+          transform: scaleX(0);
+          transform-origin: left center;
+          transition: transform 0.25s ease;
+        }
+
+        &:hover,
+        &.active {
+          color: #ffffff;
+          background-color: rgba(255, 255, 255, 0.08);
+
+          &::after {
+            transform: scaleX(1);
+          }
+        }
+      }
+    }
+  }
+
+  &.navbar-light-page {
+    .navbar-nav {
+      .nav-item {
+        .nav-link {
+          color: rgba(20, 20, 20, 0.9);
+
+          &::after {
+            background-color: #111111;
+          }
+
+          &:hover,
+          &.active {
+            color: #111111;
+            background-color: rgba(17, 17, 17, 0.06);
+          }
+        }
+      }
+    }
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 1rem;
+    padding: 0.8rem 1.4rem !important;
+    background: linear-gradient(135deg, darken($secondary, 8%) 0%, darken($secondary, 15%) 100%);
+    color: $white !important;
+    border-radius: 999px;
+    box-shadow: 0 12px 24px rgba(27, 184, 220, 0.22);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    &:hover {
+      background: linear-gradient(135deg, darken($secondary, 14%) 0%, darken($secondary, 20%) 100%);
+      color: $white !important;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  // ── Desktop ≥1200px ─────────────────────────────────
+  @media (min-width: $bp-lg) {
+    .navbar-brand img {
+      height: 65px;
+    }
+
+    .navbar-nav {
+      flex-direction: row;
+      gap: 0.15rem;
+
+      .nav-link {
+        font-size: 0.96rem;
+      }
+    }
+
+    .navbar-toggler {
+      display: none !important;
+    }
+
+    .navbar-collapse {
+      display: flex !important;
+      flex-basis: auto;
+    }
+  }
+
+  // ── Mobile and tablet below desktop breakpoint ─────
+  @media (max-width: 1199px) {
+    height: auto;
+    padding: $gap-sm $gr-1;
+    flex-wrap: wrap;
+
+    &.navbar-shrink {
+      height: auto;
+    }
+
+    .navbar-brand img {
+      height: 36px;
+    }
+
+    .navbar-collapse {
+      width: 100%;
+      background: #233863;
+      opacity: 1;
+      border-top: none;
+      margin-top: $gap-sm;
+      padding: $gap-sm 0 $gap-md;
+      box-shadow: 0 12px 28px rgba(19, 31, 55, 0.22);
+      border-radius: 0.75rem;
+
+      &:not(.show) {
+        display: none;
+      }
+    }
+
+    .navbar-nav {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+
+      .nav-item {
+        .nav-link {
+          font-size: 0.96rem;
+          padding: 0.8rem $gr-1;
+          border-radius: 0;
+          color: #ffffff;
+
+          &::after {
+            display: none;
+          }
+
+          &:hover,
+          &.active {
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            padding-left: $gr-2;
+          }
+        }
+      }
+    }
+
+    .nav-cta {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 0.5rem;
+      padding: 0.85rem 1rem !important;
+    }
+  }
+}
+
+// ── Contact strip ──────────────────────────────────────
+.contact-strip {
+  background-color: $paper;
+  border-bottom: 1px solid $gray-200;
+  font-size: 0.8rem;
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: $gr-2;
+  }
+
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $gap-sm;
+  }
+
+  &__phone,
+  &__login {
+    @include body-font;
+    display: flex;
+    align-items: center;
+    color: $gray-800;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover { color: $primary; }
+  }
+
+  &__icon { margin-right: 5px; }
+
+  @include respond-to(mobile) {
+    font-size: 0.75rem;
+
+    &__content {
+      height: auto;
+      padding: 0.35rem 0;
+      flex-direction: column;
+      gap: 0.25rem;
+      text-align: center;
+    }
+  }
+}
+
+// ── Site header wrapper ────────────────────────────────
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}

@@ -1,0 +1,47 @@
+<!-- 
+ hero.html 
+ -->
+<header class="hero" id="{{ site.data.sitetext.about.section | default: 'hero' }}" aria-label="Hero Section">
+  <div class="container">
+    <div class="hero-content">
+
+      <!-- LEFT: Text -->
+      <div class="hero-text-container">
+        {%- if site.data.sitetext.header.title -%}
+          <h1 class="section-heading">{{ site.data.sitetext.header.title }}</h1>
+        {%- endif -%}
+
+        {%- if site.data.sitetext.header.text -%}
+          <p class="hero-subheading">{{ site.data.sitetext.header.text }}</p>
+        {%- endif -%}
+
+        {%- if site.data.sitetext.header.highlights -%}
+        <div class="hero-highlights">
+          {%- for item in site.data.sitetext.header.highlights -%}
+            <div class="highlight-item">
+              <i class="{{ item.icon }}"></i>
+              <span>{{ item.title }}</span>
+            </div>
+            {%- unless forloop.last -%}
+              <span class="highlight-divider"></span>
+            {%- endunless -%}
+          {%- endfor -%}
+        </div>
+        {%- endif -%}
+
+        <div class="hero-buttons">
+          <a class="btn btn-primary btn-preapproval" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp" aria-hidden="true"></i> Start My Free Pre-Approval
+          </a>
+          <a class="btn btn-outline" href="tel:{{ site.contact.phone_intl }}">
+            <i class="fas fa-phone" aria-hidden="true"></i> Speak to an Expert
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Image -->
+      <div class="hero-image-container" role="img" aria-label="Happy homeowners holding the keys to their new home" style="background-image: url('{{ site.data.sitetext.header.image | relative_url }}')"></div>
+
+    </div>
+  </div>
+</header>

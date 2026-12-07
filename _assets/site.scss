@@ -1,0 +1,63 @@
+@charset "utf-8";
+
+// 1. Bootstrap functions & variables first
+@import "../node_modules/bootstrap/scss/functions";
+@import "../node_modules/bootstrap/scss/variables";
+@import "../node_modules/bootstrap/scss/mixins";
+
+// 2. Your variables (override Bootstrap defaults before full import)
+@import "base/variables";
+@import "base/mixins";
+
+// 3. Bootstrap full import — only once
+@import "../node_modules/bootstrap/scss/bootstrap";
+
+// 4. Your component and layout styles
+@import "base/page";
+@import "components/buttons";
+@import "components/navbar";
+@import "components/client-scroll";
+@import "layout/contact-strip";
+@import "layout/calculators";
+@import "layout/clients";
+@import "layout/contact";
+@import "layout/expert";
+@import "layout/footer";
+@import "layout/hero";
+@import "layout/next-steps";
+@import "layout/services";
+@import "layout/portfolio";
+@import "layout/team";
+@import "layout/testimonials";
+@import "layout/faq";
+@import "layout/textblock";
+@import "layout/about";
+@import "layout/error-page";
+@import "layout/holding-page";
+@import "layout/legacy";
+
+// 5. Global body styles
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+    font-family: $font-family-base;
+    background-color: $paper;
+    color: $gray-900;
+    -webkit-tap-highlight-color: $primary;
+}
+
+.page-section,
+.bg-light,
+.bg-info {
+    background-color: $paper !important;
+}
+
+.bg-newgray {
+    background-color: $paper;
+}
+
+.post {
+    max-width: 750px;
+    margin-top: 100px;
+}

@@ -1,0 +1,198 @@
+header:
+  title: "Your home loan, done right."
+  text: "Buying a home is one of the biggest financial decisions you'll make. With over 20 years of banking and credit experience, we compare offers from multiple banks and negotiate on your behalf, so you get the best possible deal."
+  image: "/assets/img/hero/hero-box-focus.jpg?v=20261207"
+  highlights:
+    - title: "20+ years banking expertise"
+      icon: "fas fa-award"
+    - title: "Multiple banks, one application"
+      icon: "fas fa-university"
+    - title: "Free service"
+      icon: "fas fa-hand-holding-heart"
+
+holding_page:
+  construction:
+    title: "Site coming soon"
+    text: "We are getting everything ready. Please check back shortly."
+    contact_text: "For urgent enquiries, contact Keanon at Keanon@legacybonds.co.za or 081 481 4388"
+  unavailable:
+    label: "Offline..."
+    title: "Site temporarily unavailable"
+    text: "This website is currently offline."
+    contact_text: ""
+
+services:
+  title: "How the home loan process works"
+  text: "From your first conversation to the day you get the keys, we're with you at every step, answering questions, explaining your options and keeping you informed."
+  section: services
+  steps:
+    - title: "Free pre-approval"
+      copy: "Send us your documents on WhatsApp or email. We assess your affordability and credit profile so you know what you can comfortably afford before you make an offer."
+    - title: "Application"
+      copy: "Once you've found a property, we prepare one complete application and gather the supporting documents the banks need."
+    - title: "Submission to multiple banks"
+      copy: "We submit your application to multiple banks, negotiate on your behalf and help you compare the offers that come back."
+    - title: "Approval to keys"
+      copy: "We stay involved through to registration, keeping the process moving until your loan is in place and the keys are in your hand."
+
+documents:
+  title: "What we need to get started"
+  text: "Choose the option that fits you, then email or WhatsApp us the documents below. Don't have everything yet? Send what you have and we'll guide you on the rest."
+  section: documents
+  groups:
+    - id: salary
+      title: "Salary Earner"
+      icon: "fas fa-briefcase"
+      items:
+        - "Copy of ID (both sides)"
+        - "Latest 3 months' payslips"
+        - "Latest 3 months' bank statements (account where your salary is deposited)"
+        - "Contact phone number"
+        - "Email address"
+        - "Signed evo consent form"
+        - "OTP / Offer to Purchase (if a property has already been identified)"
+    - id: joint
+      title: "Joint Applicants"
+      icon: "fas fa-user-friends"
+      items:
+        - "Copy of ID (both applicants)"
+        - "Marriage certificate (only if married out of community of property)"
+        - "Latest 3 months' payslips (both applicants)"
+        - "Latest 3 months' bank statements (both applicants)"
+        - "Divorce decree / settlement (if either applicant was previously married)"
+        - "Contact phone number"
+        - "Email address"
+        - "Signed evo consent form"
+        - "OTP / Offer to Purchase (if a property has already been identified)"
+    - id: self-employed
+      title: "Self-Employed"
+      icon: "fas fa-store"
+      items:
+        - "Copy of ID (both sides)"
+        - "Latest 6 months' business bank statements"
+        - "Latest 3 months' personal bank statements"
+        - "Latest 2 years' financials (income statement and balance sheet, signed by your accountant)"
+        - "Latest 2 years' ITR / tax returns"
+        - "CIPC company registration documents (if applicable)"
+        - "Management accounts (not older than 2 months)"
+        - "Accountant's letter (confirming income and business viability)"
+        - "Contact phone number"
+        - "Email address"
+        - "Signed evo consent form"
+        - "OTP / Offer to Purchase (if a property has already been identified)"
+    - id: commission
+      title: "Commission Earner"
+      icon: "fas fa-chart-line"
+      items:
+        - "Copy of ID (both sides)"
+        - "Latest 6 months' commission statements / payslips"
+        - "Latest 6 months' bank statements"
+        - "Contact phone number"
+        - "Email address"
+        - "Signed evo consent form"
+        - "OTP / Offer to Purchase (if a property has already been identified)"
+
+calculators:
+  title: "Home Loan Calculators"
+  text: "Get a quick estimate before you start. Check what you can afford and what the once-off buying costs might be."
+  section: calculators
+  list:
+    - title: "Affordability Calculator"
+      desc: "Work out roughly how much you could borrow based on your income and monthly expenses."
+      icon: fas fa-calculator
+      link:
+        url: /affordability-calculator/
+        text: "Estimate affordability"
+    - title: "Transfer Cost Calculator"
+      desc: "Get a rough idea of the transfer and bond registration costs that come with buying property in South Africa."
+      icon: fas fa-file-invoice-dollar
+      link:
+        url: /transfer-cost-calculator/
+        text: "Estimate transfer costs"
+    - title: "Bond Repayment Calculator"
+      desc: "See what your monthly bond payment could look like and how different loan amounts affect it."
+      icon: fas fa-home
+      link:
+        url: /bond-calculator/
+        text: "Estimate repayments"
+
+about:
+  title: "About Us"
+  heading: "Your home loan, done right."
+  intro:
+    - "Buying a home is likely one of the biggest financial decisions you'll ever make. You deserve more than a quick application and a hopeful wait. You deserve an expert in your corner."
+    - "With over 20 years of experience in the banking industry, our team specialises in debt, secured finance, credit risk and credit health. We know how banks assess applications, what they look for, and where the best deals are hiding. We use that insight to work for you, not the bank."
+  blocks:
+    - title: "We do more than secure a home loan."
+      text: "Our goal is to get you the best possible deal available, one that fits your needs, your budget and your long-term financial goals. We compare offers from multiple banks, negotiate on your behalf, and help you strengthen your credit profile along the way."
+    - title: "Real people. Real guidance."
+      text: "You won't be left to navigate forms, jargon or bank queues alone. From your first conversation to the day you get the keys, we're with you at every step, answering questions, explaining your options and keeping you informed."
+  why_title: "Why choose our bond origination service?"
+  why:
+    - "Over 20 years of banking and credit expertise"
+    - "Access to multiple banks with one application"
+    - "Personalised advice based on your financial situation"
+    - "Support to improve your credit health and approval chances"
+    - "Honest, human service from start to finish"
+  cta_title: "Ready to find the right deal?"
+  cta_text: "Let's talk about your home loan. Get in touch today and take the first step toward your new home with confidence."
+
+clients:
+  title: "One application. Multiple banks."
+  text: "We submit your application to the leading South African banks, helping you compare offers and choose the option that fits best."
+  section: clients
+  list:
+    - title: "ABSA"
+      url: https://www.absa.co.za
+      logo: assets/img/clients/absa-bw.png
+    - title: "FNB"
+      url: https://www.fnb.co.za/
+      logo: assets/img/clients/fnb-n.png
+    - title: "Housing Investment Partners"
+      url: https://www.hiphousing.co.za/
+      logo: assets/img/clients/hip.jpg
+    - title: "Investec"
+      url: https://www.investec.co.za/
+      logo: assets/img/clients/investec.png
+    - title: "Nedbank"
+      url: https://www.nedbank.co.za
+      logo: assets/img/clients/nedbank-bw.png
+    - title: "Rand Merchant Bank"
+      url: https://www.rmb.co.za
+      logo: assets/img/clients/rmb-img-n.png
+    - title: "Standard Bank"
+      url: https://www.standardbank.co.za/
+      logo: assets/img/clients/SBSA-bw.png
+    - title: "Sentinel Homes"
+      url: https://www.sentinelhomes.co.za/
+      logo: assets/img/clients/sentinal-homes.png
+
+faq:
+  title: "Home Loan Questions"
+  text: "Straight answers to the things people usually want to know before applying for a bond."
+  section: home-loan-faq
+  list:
+    - question: "What does a free pre-approval involve?"
+      answer: "Send us your documents on WhatsApp or email and we'll assess your income, expenses and credit profile. You'll get a clear idea of what you may be able to borrow before you make an offer on a property. There is no charge for this."
+    - question: "What documents are needed for a bond application?"
+      answer: "It depends on how you earn your income. See the [What we need to get started](#documents) section above for checklists for salary earners, joint applicants, self-employed applicants and commission earners."
+    - question: "Do you charge for your service?"
+      answer: "No. Our bond origination service is free to you. We're paid by the bank once your home loan is registered."
+    - question: "How long does bond approval take?"
+      answer: "Timelines vary, but applications move quickly once documents are complete. Delays usually happen when the bank needs more information or when the property details are still being finalised."
+    - question: "Can self-employed applicants qualify for a home loan?"
+      answer: "Yes. Banks need more supporting documents, such as financial statements, tax returns and an accountant's letter, so the application can be assessed properly. We'll help you put a strong file together."
+    - question: "Can you help if my credit record isn't perfect?"
+      answer: "Yes. Our team specialises in credit risk and credit health. We'll explain what the banks will see and help you strengthen your credit profile to improve your chances of approval."
+    - question: "Is Legacy Bonds a lender?"
+      answer: "No. Legacy Bonds is a bond originator. We prepare and submit your application to multiple banks, negotiate on your behalf and guide you through the process. The bank is the lender."
+
+contact:
+  title: "Speak to an Expert"
+  text: "Talk to Keanon about your home loan, affordability or your next step. Get in touch today and take the first step toward your new home with confidence."
+  section: contact
+  office_hours:
+    title: "Office Hours"
+    lines:
+      - "OPEN : 9 AM - 5 PM, MON to FRI"
+      - "CLOSED : Sat, Sun & Public Holidays"

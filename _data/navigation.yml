@@ -1,0 +1,15 @@
+nav:
+  - title: "About"
+    section: about
+
+  - title: "The Process"
+    section: services
+
+  - title: "Documents"
+    section: documents
+
+  - title: "Calculators"
+    section: calculators
+
+  - title: "FAQ"
+    section: home-loan-faq

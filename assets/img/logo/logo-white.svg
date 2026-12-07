@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1360 460" role="img" aria-labelledby="t"><title id="t">Legacy Bonds - Powered by evo Homeloans</title>
+  <!-- Roof -->
+  <path d="M20 270 L290 22 L445 165 L405 200 L290 95 L60 305 Z" fill="#1BB8DC"/>
+  <!-- Window -->
+  <g fill="#1BB8DC"><rect x="245" y="162" width="38" height="38" rx="4"/><rect x="292" y="162" width="38" height="38" rx="4"/><rect x="245" y="208" width="38" height="38" rx="4"/><rect x="292" y="208" width="38" height="38" rx="4"/></g>
+  <!-- Tick / wall -->
+  <path d="M112 275 H168 V382 L500 148 H528 L190 440 H112 Z" fill="#FFFFFF"/>
+  <!-- Divider -->
+  <rect x="578" y="22" width="12" height="318" rx="6" fill="#1BB8DC"/>
+  <!-- Wordmark -->
+  <text x="650" y="168" font-family="Montserrat, Outfit, 'Segoe UI', Arial, sans-serif" font-size="178" font-weight="700" fill="#1BB8DC" letter-spacing="-2">Legacy</text>
+  <text x="650" y="322" font-family="Montserrat, Outfit, 'Segoe UI', Arial, sans-serif" font-size="178" font-weight="700" fill="#FFFFFF" letter-spacing="-2">Bonds</text>
+  <text x="390" y="438" font-family="Montserrat, Outfit, 'Segoe UI', Arial, sans-serif" font-size="66" font-weight="500" fill="#FFFFFF">Powered by <tspan font-weight="800" fill="#1BB8DC">evo</tspan> <tspan fill="#FFFFFF">Homeloans</tspan></text>
+</svg>

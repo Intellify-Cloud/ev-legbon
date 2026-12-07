@@ -1,0 +1,64 @@
+// ======================================================
+// layout/_clients.scss
+// ======================================================
+
+#clients {
+  position: relative;
+  z-index: 1;
+  background-color: $paper;
+  margin-bottom: 55px;
+
+  .section-heading {
+    @include heading-font;
+  }
+
+  .section-subheading {
+    @include muted-text;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: $gray-600;
+  }
+
+  .client-logo-card {
+    width: 125px;
+    height: 125px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+    margin: .5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-md;
+    }
+
+    img {
+      max-height: 50px;
+      max-width: 80px;
+      filter: grayscale(0%);
+      transition: filter 0.3s ease;
+    }
+  }
+
+  .section-heading:last-of-type {
+    margin-bottom: $gap-xl;
+  }
+
+  // Responsive
+  @include respond-to(mobile) {
+    .client-logo-card {
+      width: 100px;
+      height: 100px;
+      margin: .25rem;
+
+      img {
+        max-height: 40px;
+        max-width: 64px;
+      }
+    }
+  }
+}

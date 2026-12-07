@@ -45,6 +45,7 @@ exclude:
   - assets/img/portfolio
   - assets/img/team/office-hours.png
   - assets/img/team/office-hours_blue.png
+  - "assets/img/team/Keanon Apollos.jpeg"
   - assets/img/hero/hero-box.jpg
   - assets/img/hero/hero-box-focus.jpg
   - assets/img/hero/hero-girls-dancing.png
@@ -64,7 +65,7 @@ powered_by_url: https://evohomeloans.co.za
 company: Legacy Bonds
 
 holding_page:
-  enabled: true
+  enabled: false
   mode: construction # construction or unavailable
 
 contact:

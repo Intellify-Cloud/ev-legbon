@@ -3,14 +3,14 @@
 // Legacy Bonds: about, profile card, documents checklist, CTAs
 // ======================================================
 
-$whatsapp-green: #25D366;
+$whatsapp-green: $whatsapp;
 
 .lb-eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.14em;
   font-size: 0.85rem;
   font-weight: 600;
-  color: $secondary;
+  color: $aqua-deep; // small text: deep aqua for contrast
   margin-bottom: 0.5rem;
 }
 
@@ -80,16 +80,11 @@ $whatsapp-green: #25D366;
 // ---------- About Us (standalone, navy) ----------
 // Higher specificity than the global `.page-section { background: $paper !important }`
 section.page-section.lb-about-intro {
-  // Brand cyan at the edges, deepening toward the centre where the text sits
-  // (keeps white body text readable; plain #1BB8DC is too light behind white).
-  background: linear-gradient(90deg,
-    #1BB8DC 0%,
-    #1393B2 22%,
-    #0D7591 40%,
-    #0B6A84 50%,
-    #0D7591 60%,
-    #1393B2 78%,
-    #1BB8DC 100%) !important;
+  // Navy feature band (design system: credibility), subtle aqua glow
+  background:
+    radial-gradient(circle at 85% 15%, rgba($aqua, 0.16), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba($champagne, 0.08), transparent 40%),
+    $navy !important;
   color: $white;
   padding: 5.5rem 0;
   position: relative;
@@ -103,8 +98,8 @@ section.page-section.lb-about-intro {
     top: 3rem;
     width: 30rem;
     height: 30rem;
-    border-top: 24px solid rgba($white, 0.08);
-    border-left: 24px solid rgba($white, 0.08);
+    border-top: 24px solid rgba($aqua, 0.1);
+    border-left: 24px solid rgba($aqua, 0.1);
     transform: rotate(45deg);
     pointer-events: none;
   }
@@ -117,7 +112,7 @@ section.page-section.lb-about-intro {
   }
 
   .lb-eyebrow {
-    color: rgba($white, 0.85);
+    color: $champagne; // champagne accent on navy (7:1)
   }
 
   .lb-about-intro__heading {
@@ -142,9 +137,6 @@ section.page-section.lb-about-intro {
 
   @media (max-width: 767px) {
     padding: 4rem 0;
-    // Text spans the full width on mobile, so keep the deep cyan behind it
-    background: linear-gradient(160deg, #0B6A84 0%, #0D7591 55%, #1BB8DC 100%) !important;
-
     .lb-about-intro__text {
       font-size: 1.05rem;
     }
@@ -258,7 +250,7 @@ section.page-section.lb-about-intro {
   }
 
   &__role {
-    color: $font-color-2;
+    color: $slate;
     margin-bottom: 1rem;
   }
 
@@ -372,7 +364,7 @@ section.page-section.lb-about-intro {
   }
 
   &__panel {
-    background: $white;
+    background: $soft-aqua;
     border-radius: $border-radius;
     box-shadow: $shadow-sm;
     padding: 2rem;

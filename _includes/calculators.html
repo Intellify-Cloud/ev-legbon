@@ -19,7 +19,7 @@
           </div>
           <h3 class="calculator-title">{{ service.title }}</h3>
           {% if service.desc %}
-            <p class="calculator-desc">{{ service.desc | markdownify }}</p>
+            <div class="calculator-desc">{{ service.desc | markdownify }}</div>
           {% endif %}
           {% if service.link %}
             <div class="calculator-footer">

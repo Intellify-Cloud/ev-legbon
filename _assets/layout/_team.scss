@@ -47,7 +47,7 @@
 .team-hours-title {
   font-size: 1.25rem;
   font-weight: 700;
-  color: #002d62;
+  color: $navy;
   margin: 0;
   @include heading-font;
 }
@@ -136,7 +136,7 @@
 .team-featured-name {
   font-size: 1.75rem;
   font-weight: 800;
-  color: #002d62;
+  color: $navy;
   margin: 0 0 4px;
   line-height: 1.2;
   @include heading-font;
@@ -244,7 +244,7 @@
 .team-card-name {
   font-size: 1.4rem;
   font-weight: 800;
-  color: #002d62;
+  color: $navy;
   margin: 0 0 4px;
   line-height: 1.1;
   @include heading-font;
@@ -311,7 +311,7 @@
   }
 
   strong {
-    color: #002d62;
+    color: $navy;
     margin-right: 8px;
   }
 

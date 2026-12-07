@@ -1,6 +1,6 @@
 /* FAQ Section Styling */
 #home-loan-faq {
-  background: #233863 !important;
+  background: $navy !important;
   color: #fff;
   padding: 4rem 0;
 
@@ -32,11 +32,11 @@
     padding: 1.5rem;
     margin-bottom: 1.5rem;
     box-shadow: none;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s ease;
 
+    // Hover: no lift, just a slightly brighter border
     &:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+      border-color: rgba(255, 255, 255, 0.28);
     }
 
     h3 {

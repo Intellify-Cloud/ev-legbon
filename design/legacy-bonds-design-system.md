@@ -31,7 +31,7 @@ Contrast was checked against WCAG 2.1 AA (4.5:1 for body text, 3:1 for large tex
 ### The four fixes
 
 1. **Aqua buttons use navy text, not white.** The PDF mock-up already does this ("Apply Now"). If a white-text button is wanted, use **Aqua Deep `#007E94`** (white on it: 4.8 ✅).
-2. **Links and small aqua text use Aqua Deep `#007E94`.** Brand Aqua is for fills, icons, large headings and decoration.
+2. **Links and small aqua text use Aqua Deep `#007E94`.** Brand Aqua is for fills, icons and decoration. Brand Aqua on white is only 2.3:1, so it fails even for large headings. Aqua accent words in headings use **Aqua Strong `#0099B3`** (3.4:1, passes for large text).
 3. **Darken Slate to `#5E6B76`** (5.5 on white, 5.0 on Light Grey ✅). It reads almost the same.
 4. **Champagne is never used for text on light backgrounds.** Use it for thin rules, icons and accent text on navy. If champagne-coloured text is needed on white, use **Champagne Deep `#8A6D3B`** (4.9 ✅).
 
@@ -51,7 +51,8 @@ These are the final values to use on the site, after the fixes above.
 ### Brand
 | Token | Hex | Notes |
 |---|---|---|
-| `aqua` | `#00BDDB` | From the logo. Fills, icons, highlights, large headings |
+| `aqua` | `#00BDDB` | From the logo. Fills, icons, highlights (not text on white) |
+| `aqua-strong` | `#0099B3` | Aqua accent words in large headings |
 | `aqua-deep` | `#007E94` | Links, small aqua text, white-text buttons |
 | `charcoal` | `#545454` | From the logo. Body copy |
 | `white` | `#FFFFFF` | Main background |
@@ -147,6 +148,7 @@ What would change if the palette is applied. Status as of the current build.
 
 ```scss
 $aqua:            #00BDDB;
+$aqua-strong:     #0099B3;
 $aqua-deep:       #007E94;
 $charcoal:        #545454;
 $navy:            #183449;
@@ -169,9 +171,15 @@ Several older stylesheets still hard-code colours from the previous site (`#2338
 
 ---
 
-## 6. Open decisions
+## 6. Decisions taken (December 2026)
 
-1. **Footer: charcoal or navy?** The client chose logo charcoal `#545454`, while the PDF puts navy in the footer. Navy ties the footer to the rest of the new palette, and charcoal ties it to the logo. Ask the client.
-2. **Fonts:** switch from Outfit to Montserrat + Inter? Recommended, because it matches the logo.
-3. **evo approval:** confirm navy, champagne and emerald with evo Homeloans before launch.
-4. **Hero copy:** the PDF concept uses "Your dream home. Your financial future." and "Building wealth. Creating legacies." The current site uses the client's "Your home loan, done right." Keep the client's line unless they ask for the new ones.
+- **Footer:** navy, with champagne headings.
+- **Fonts:** Montserrat for headings, Inter for body text.
+- **Hero copy:** the client's line "Your home loan, done right." is kept.
+- **Calculator page heroes:** full width, navy to Aqua Deep gradient with an aqua glow and a champagne glow. An aqua-to-champagne line runs along the bottom edge, and the eyebrow is champagne.
+- **Home calculator cards:** navy, Aqua Deep, and Soft Aqua with navy text.
+- **Layout width:** cards and card rows are 1100px wide on desktop. The contact page uses the same 1100px grid: profile and office hours side by side, then the quick actions and the CTA band.
+
+## 7. Still open
+
+1. **evo approval:** confirm navy, champagne and emerald with evo Homeloans before launch.

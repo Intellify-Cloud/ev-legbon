@@ -44,7 +44,7 @@ body {
     max-width: 100%;
     font-family: $font-family-base;
     background-color: $paper;
-    color: $gray-900;
+    color: $charcoal;
     -webkit-tap-highlight-color: $primary;
 }
 
@@ -52,6 +52,20 @@ body {
 .bg-light,
 .bg-info {
     background-color: $paper !important;
+}
+
+// Links: deep aqua (brand aqua fails contrast as text)
+a {
+    color: $aqua-deep;
+
+    &:hover {
+        color: $navy;
+    }
+}
+
+// Captions / supporting text
+.text-muted {
+    color: $slate !important;
 }
 
 .bg-newgray {

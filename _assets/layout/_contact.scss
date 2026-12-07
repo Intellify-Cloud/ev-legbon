@@ -36,7 +36,7 @@
   font-size: 3rem; // text-5xl
   font-weight: 800; // font-extrabold
   letter-spacing: -0.025em; // tracking-tight
-  color: #002d62;
+  color: $navy;
   margin-bottom: 1.5rem; // mb-6
   line-height: 1.1;
 
@@ -114,7 +114,7 @@
   font-size: 1.875rem; // text-3xl
   font-weight: 700; // font-bold
   margin-bottom: 2rem; // mb-8
-  color: #002d62;
+  color: $navy;
   @include heading-font;
 }
 
@@ -157,7 +157,7 @@
 .office-hours-value {
   display: block;
   font-size: 1.125rem; // text-lg
-  color: #002d62;
+  color: $navy;
 }
 
 // ── Quick Contact Actions ──
@@ -177,7 +177,7 @@
   border: 1px solid rgba($gray-300, 0.10); // border-outline/10
   background: $white;
   text-decoration: none;
-  color: #002d62;
+  color: $navy;
   transition: box-shadow 0.2s, transform 0.15s;
   box-shadow: $shadow-sm;
   text-align: center;
@@ -186,7 +186,7 @@
     box-shadow: $shadow-md;
     transform: translateY(-2px);
     text-decoration: none;
-    color: #002d62;
+    color: $navy;
   }
 
   i {
@@ -208,7 +208,7 @@
   margin-top: 3rem;
   padding: 2.5rem 2rem;
   border-radius: 0.75rem;
-  background: #002d62;
+  background: $navy;
   color: $white;
   text-align: center;
 
@@ -222,6 +222,14 @@
     max-width: 42rem;
     margin: 0 auto 1.5rem;
     line-height: 1.6;
+  }
+
+  a:not(.btn) {
+    color: $aqua; // aqua on navy: 5.7:1
+
+    &:hover {
+      color: $white;
+    }
   }
 
   @media (max-width: 575px) {
@@ -252,7 +260,7 @@
     text-transform: uppercase;
     letter-spacing: 0.1em; // tracking-widest
     margin-bottom: 0.5rem; // space-y-2
-    color: #002d62;
+    color: $navy;
     @include heading-font;
   }
 }
@@ -359,7 +367,7 @@
   }
 
   &:hover:not(:disabled) {
-    background: darken($secondary, 10%);
+    background: $aqua-deep;
     transform: translateY(-1px);
   }
 

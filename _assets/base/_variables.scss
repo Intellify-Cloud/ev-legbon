@@ -13,19 +13,32 @@ $gray-700: #495057 !default;
 $gray-800: #343a40 !default;
 $gray-900: #212529 !default;
 
-// Brand Colors
-$primary:        #3D4247; // Legacy Bonds charcoal / main text
-$secondary:      #1BB8DC; // Legacy Bonds cyan CTA tone
-$paper:          #F4F8FA; // cool off-white
-$teal:           #DDF2F8; // original blue-supportive panel tone
-$pink:           #E3F4F9; // promo cards
-$form-fill:      #F2FAFC; // form backgrounds
-$brand-grey:     #545454; // Legacy Bonds logo grey
-$navy:           #1C2A47; // About Us section
+// ── Legacy Bonds palette (see design/legacy-bonds-design-system.md) ──
+$aqua:            #00BDDB; // logo aqua: fills, icons, decoration
+$aqua-strong:     #0099B3; // large heading accents only (3.4:1 on white)
+$aqua-deep:       #007E94; // links, small aqua text, white-text buttons
+$charcoal:        #545454; // logo grey: body copy
+$navy:            #183449; // headings, nav, footer, feature bands
+$soft-aqua:       #E6F7FA; // calculator / info blocks, forms
+$slate:           #5E6B76; // captions, secondary text
+$light-grey:      #F3F5F7; // alternating sections, cards
+$champagne:       #D6BB91; // premium accent: rules, icons, text on navy only
+$champagne-deep:  #8A6D3B; // champagne-tone text on light backgrounds
+$emerald:         #278568; // approvals / savings / success only
+$whatsapp:        #25D366;
+
+// Existing names used across the SCSS, mapped to the palette
+$primary:        $navy;       // headings
+$secondary:      $aqua;       // CTA / accent
+$paper:          $light-grey; // section background
+$teal:           $soft-aqua;
+$pink:           $soft-aqua;
+$form-fill:      $soft-aqua;
+$brand-grey:     $charcoal;
 $white:          #ffffff;
 $black:          #000000;
-$font-color-1:   $primary;
-$font-color-2:   #5B6470;
+$font-color-1:   $navy;
+$font-color-2:   $charcoal;
 
 // Breakpoints
 $bp-sm:          560px;
@@ -55,7 +68,8 @@ $shadow-md:      0 4px 12px rgba(0, 0, 0, 0.15);
 $shadow-lg:      0 8px 24px rgba(0, 0, 0, 0.2);
 
 // Typography
-$font-family-base:   'Outfit', sans-serif;
+$font-family-base:   'Inter', sans-serif;      // body, forms, figures
+$font-family-heading: 'Montserrat', sans-serif; // headings, buttons, navigation
 $font-size-base:     1rem;
 $line-height-base:   1.6;
 

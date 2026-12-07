@@ -53,42 +53,74 @@
     }
   }
 
-  // Tones of brand cyan (#1BB8DC) plus the logo's charcoal as the complement.
-  // Deep enough throughout for white text to stay readable.
+  // Friendly, bright palette cards (all navy text, all pass WCAG AA):
+  // 1 = brand Aqua, 2 = Soft Aqua, 3 = light Champagne
+  &-card,
+  &__card {
+    .calculator-title,
+    .calculators-title {
+      color: $navy;
+    }
+
+    .calculator-desc,
+    .calculators-desc,
+    .calculator-desc p,
+    .calculators-desc p {
+      color: $charcoal !important;
+    }
+
+    .calculator-icon i,
+    .calculators-icon i {
+      color: $navy;
+      background-color: rgba($white, 0.7);
+    }
+
+    .btn-primary {
+      background: $navy;
+      color: $white;
+      box-shadow: 0 8px 18px rgba($navy, 0.18);
+
+      &:hover,
+      &:focus {
+        background: $aqua-deep;
+        color: $white;
+      }
+    }
+  }
+
   &-card:nth-child(1),
   &__card:nth-child(1) {
-    background: linear-gradient(150deg, #0A5E76 0%, #0D7591 100%);
+    background: linear-gradient(160deg, lighten($aqua, 12%) 0%, $aqua 100%);
+
+    .calculator-desc,
+    .calculators-desc,
+    .calculator-desc p,
+    .calculators-desc p {
+      color: $navy !important; // navy on aqua 5.4:1
+    }
   }
 
   &-card:nth-child(2),
   &__card:nth-child(2) {
-    background: linear-gradient(150deg, #0E7F9C 0%, #1393B2 100%);
+    background: linear-gradient(160deg, $white 0%, darken($soft-aqua, 4%) 100%);
+
+    .calculator-icon i,
+    .calculators-icon i {
+      color: $white;
+      background-color: $aqua;
+    }
   }
 
   &-card:nth-child(3),
   &__card:nth-child(3) {
-    background: linear-gradient(150deg, #3E4145 0%, $brand-grey 100%);
+    background: linear-gradient(160deg, lighten($champagne, 20%) 0%, lighten($champagne, 8%) 100%);
 
     .calculator-icon i,
     .calculators-icon i {
-      color: $secondary;
-      background-color: rgba($secondary, 0.15);
+      color: $champagne-deep;
     }
   }
 
-  // White buttons so they stand out on the coloured cards
-  .calculator-card .btn-primary,
-  .calculators-card .btn-primary {
-    background: $white;
-    color: #0B6A84;
-    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
-
-    &:hover {
-      background: $white;
-      color: $brand-grey;
-    }
-  }
-  
   &-icon,
   &__icon {
     font-size: 3rem;
@@ -96,7 +128,13 @@
     color: #fff;
     
     i {
-      padding: 1.5rem;
+      // fixed 1:1 square so every icon sits in a true circle
+      aspect-ratio: 1 / 1;
+      width: 96px;
+      height: 96px;
+      line-height: 96px;
+      padding: 0;
+      text-align: center;
       border-radius: 50%;
       background-color: rgba(255, 255, 255, 0.12);
       display: inline-block;
@@ -150,59 +188,48 @@
 }
 
 // Calculator detail pages
+// Full-bleed hero: breaks out of #pagecontainer to span the viewport,
+// and starts below the fixed nav so the navy nav links stay readable.
 .calculator-hero {
   position: relative;
   display: flex;
   align-items: center;
-  min-height: 40vh;
-  width: 100%;
-  margin: -20px 0 0;
+  min-height: 36vh;
+  width: 100vw;
+  margin: 96px 0 0 calc(50% - 50vw); // clears the fixed nav
   overflow: hidden;
   color: #fff;
+  // Palette gradient: navy -> aqua-deep, lit by an aqua glow and a
+  // champagne (complementary accent) glow, as in the brand PDF.
   background:
-    linear-gradient(135deg, rgba(46, 35, 99, 0.98) 0%, rgba(85, 67, 144, 0.92) 52%, rgba(104, 87, 170, 0.88) 100%);
+    radial-gradient(ellipse 55% 80% at 88% 18%, rgba($champagne, 0.5) 0%, rgba($champagne, 0) 70%),
+    radial-gradient(ellipse 60% 90% at 8% 100%, rgba($aqua, 0.38) 0%, rgba($aqua, 0) 70%),
+    linear-gradient(120deg, $navy 0%, darken($aqua-deep, 8%) 60%, $aqua-deep 100%);
 
-  &::before,
+  // Thin champagne roof line along the bottom edge
   &::after {
     content: "";
     position: absolute;
-    inset: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $aqua 0%, $champagne 100%);
     pointer-events: none;
-  }
-
-  &::before {
-    top: -18%;
-    right: -8%;
-    width: 42rem;
-    height: 42rem;
-    border-radius: 45% 55% 70% 30%;
-    background: rgba(255, 255, 255, 0.16);
-    filter: blur(1px);
-    transform: rotate(-14deg);
-  }
-
-  &::after {
-    bottom: -40%;
-    left: -10%;
-    width: 52rem;
-    height: 28rem;
-    border-radius: 48% 52% 45% 55%;
-    background: rgba(255, 255, 255, 0.11);
-    transform: rotate(8deg);
   }
 
   &__inner {
     position: relative;
     z-index: 2;
     width: 100%;
-    max-width: 920px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: calc(3rem + 70px) 1.25rem 3rem;
+    padding: 3.5rem 15px;
   }
 
   &__eyebrow {
     margin-bottom: 0.75rem;
-    color: rgba(255, 255, 255, 0.86);
+    color: $champagne;
     font-size: 0.82rem;
     font-weight: 800;
     letter-spacing: 0.14em;
@@ -227,6 +254,7 @@
   }
 
   &__swash {
+    display: none !important; // removed for a cleaner gradient
     position: absolute;
     z-index: 1;
     display: block;
@@ -287,13 +315,13 @@
 
   h2 {
     margin-bottom: 0.9rem;
-    color: #002d62;
+    color: $navy;
     font-size: clamp(1.65rem, 3vw, 2.4rem);
     font-weight: 800;
   }
 
   p {
-    color: #495057;
+    color: $charcoal;
     font-size: 1.04rem;
     line-height: 1.75;
   }
@@ -303,7 +331,7 @@
     padding: 1.3rem;
     list-style: none;
     background: #f8fbfd;
-    border: 1px solid rgba(0, 147, 201, 0.14);
+    border: 1px solid rgba(0, 189, 219, 0.14);
     border-radius: 8px;
   }
 
@@ -311,7 +339,7 @@
     display: flex;
     gap: 0.7rem;
     align-items: flex-start;
-    color: #002d62;
+    color: $navy;
     font-weight: 600;
     line-height: 1.5;
   }
@@ -322,7 +350,7 @@
 
   &__list i {
     margin-top: 0.25rem;
-    color: #0093c9;
+    color: $aqua-deep;
   }
 }
 
@@ -357,10 +385,10 @@
 .calculator-frame {
   overflow: hidden;
   width: 100%;
-  border: 1px solid rgba(0, 45, 98, 0.1);
+  border: 1px solid rgba(24, 52, 73, 0.1);
   border-radius: 10px;
   background: #fff;
-  box-shadow: 0 18px 45px rgba(0, 45, 98, 0.1);
+  box-shadow: 0 18px 45px rgba(24, 52, 73, 0.1);
 
   iframe {
     display: block;
@@ -429,30 +457,15 @@
     border-radius: 10px;
     border: 1px solid rgba($primary, 0.08);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-    transition: all 0.3s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     position: relative;
     overflow: hidden;
 
-    &::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(180deg, $secondary, darken($secondary, 15%));
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
+    // Hover: 1px lift, darker shadow, slightly darker thin aqua border
     &:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      border-color: rgba($secondary, 0.2);
-
-      &::before {
-        opacity: 1;
-      }
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba($navy, 0.16);
+      border-color: rgba($aqua-deep, 0.45);
     }
   }
 
@@ -468,7 +481,7 @@
 
   p {
     margin: 0;
-    color: #4a5568;
+    color: $charcoal;
     font-size: 0.925rem;
     line-height: 1.7;
     @include body-font;
@@ -559,7 +572,7 @@
     min-height: 40vh;
 
     &__inner {
-      padding: calc(2.2rem + 60px) 1rem 2.2rem;
+      padding: 2.5rem 1.25rem;
     }
 
     &__summary {

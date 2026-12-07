@@ -4,7 +4,7 @@
 
 footer {
   font-family: $font-family-base; 
-  background-color: $brand-grey;
+  background-color: $navy;
   color: $white;
   padding: $gap-xl 0 $gap-lg;
   font-size: 0.95rem;
@@ -12,11 +12,12 @@ footer {
   a {
     color: $white;
     text-decoration: none;
-    transition: all 0.25s ease;
+    transition: color 0.25s ease;
 
+    // One hover style across the footer: text dims slightly, nothing moves
     &:hover,
     &:focus {
-      color: $secondary; 
+      color: #cccccc;
       text-decoration: none;
     }
   }
@@ -58,7 +59,7 @@ footer {
 
   .footer-links {
     h5 {
-      color: #ffffff;
+      color: $champagne; // small premium accent on navy
       font-size: 1.1rem;
       font-weight: 600;
       margin-bottom: 1.25rem;
@@ -71,7 +72,6 @@ footer {
       li {
         margin-bottom: 0.75rem;
         a:hover {
-          padding-left: 0.5rem;
           color: #cccccc;
         }
       }
@@ -80,7 +80,7 @@ footer {
 
   .footer-contact {
     h5 {
-      color: #ffffff;
+      color: $champagne; // small premium accent on navy
       font-size: 1.1rem;
       font-weight: 600;
     }
@@ -119,8 +119,7 @@ footer {
         justify-content: center;
 
         &:hover {
-          background: rgba($secondary, 0.28);
-          transform: translateY(-3px);
+          color: #cccccc;
         }
       }
     }

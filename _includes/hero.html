@@ -21,7 +21,10 @@
 
       <div class="hero-buttons">
         <a class="btn btn-primary btn-preapproval" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-whatsapp" aria-hidden="true"></i> Start My Free Pre-Approval
+          <i class="fab fa-whatsapp" aria-hidden="true"></i> Get My Free Pre-Approval
+        </a>
+        <a class="btn btn-outline hero-btn-practitioner" href="/property-practitioners/">
+          I'm a Property Practitioner
         </a>
         {% comment %} Phone button hidden for now; remove this comment tag to show it again.
         <a class="btn hero-btn-call" href="tel:{{ site.contact.phone_intl }}">
@@ -30,7 +33,6 @@
         {% endcomment %}
       </div>
 
-      {% comment %} Trust points hidden for now; remove this comment tag to show them again.
       {%- if hero.highlights -%}
       <ul class="hero-trust">
         {%- for item in hero.highlights -%}
@@ -38,7 +40,6 @@
         {%- endfor -%}
       </ul>
       {%- endif -%}
-      {% endcomment %}
     </div>
 
     <a class="hero-card hero-card--contact" href="tel:{{ site.contact.phone_intl }}">

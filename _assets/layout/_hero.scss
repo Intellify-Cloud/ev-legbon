@@ -74,7 +74,7 @@ header.hero {
     border-radius: 999px;
     background: rgba($white, 0.85);
     box-shadow: 0 4px 14px rgba(24, 52, 73, 0.08);
-    color: $cyan-text;
+    color: $aqua-deep;
     font-size: 0.82rem;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -99,7 +99,7 @@ header.hero {
     text-transform: none;
 
     &__accent {
-      display: block;
+      display: inline; // flows on from the title: "...starts with the right home loan."
       color: $aqua-strong; // large text: passes 3:1 (brand aqua does not)
     }
   }

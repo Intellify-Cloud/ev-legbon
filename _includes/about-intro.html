@@ -2,6 +2,7 @@
 {% assign about = site.data.sitetext.about %}
 <section class="page-section lb-about-intro" id="about">
   <div class="container">
+    <div class="lb-about-intro__layout{% if about.image %} lb-about-intro__layout--photo{% endif %}">
     <div class="lb-about-intro__inner">
       <p class="lb-eyebrow">{{ about.title }}</p>
       {% if include.page_heading %}
@@ -12,6 +13,12 @@
       {% for para in about.intro %}
       <p class="lb-about-intro__text">{{ para }}</p>
       {% endfor %}
+    </div>
+    {% if about.image %}
+    <div class="lb-about-intro__media">
+      <img src="{{ about.image | relative_url }}" alt="{{ about.image_alt }}" loading="lazy">
+    </div>
+    {% endif %}
     </div>
   </div>
 </section>

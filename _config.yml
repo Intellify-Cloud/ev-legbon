@@ -49,6 +49,9 @@ exclude:
   - assets/img/hero/hero-box.jpg
   - assets/img/hero/hero-box-focus.jpg
   - assets/img/hero/hero-girls-dancing.png
+  - assets/img/practitioners
+  - assets/img/pdf
+  - assets/img/services/stepes_v2.jpg
   - assets/img/services/steps.png
   - assets/img/services/stepsdudemax.png
   - assets/img/services/dragon-scales.png
@@ -77,13 +80,16 @@ contact:
   whatsapp: "27814814388"
   whatsapp_message: Hi%2C%20I%20would%20like%20to%20chat%20about%20a%20home%20loan.
   preapproval_message: Hi%2C%20I%20would%20like%20to%20get%20started%20with%20a%20Free%20Pre-Approval
+  # Property Practitioners page: "Become a Partner" and "Refer a Buyer"
+  practitioner_message: Hi%20Keanon%2C%20I%20am%20a%20property%20practitioner%20and%20would%20like%20to%20partner%20with%20Legacy%20Bonds
+  referral_message: Hi%20Keanon%2C%20I%20am%20a%20property%20practitioner%20and%20I%20have%20a%20buyer%20who%20needs%20home%20loan%20finance
   photo: /assets/img/team/keanon-apollos.jpg
 
 social:
   facebook: https://www.facebook.com/profile.php?id=61596919097803
 
 # Place the evo consent form PDF at this path
-consent_form: /assets/docs/evo-consent-form.pdf
+consent_form: /assets/docs/Legacy_Bonds_Power_of_Attorney.pdf
 
 address: South Africa
 

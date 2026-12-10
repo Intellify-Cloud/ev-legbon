@@ -398,3 +398,386 @@ section.page-section.lb-about-intro {
   color: rgba($white, 0.85);
   margin-bottom: 1rem;
 }
+
+// ── Hero: secondary "I'm a Property Practitioner" button ──
+.hero .hero-btn-practitioner {
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.95rem 1.4rem;
+  background: rgba($white, 0.85);
+}
+
+// ── "How can we help you?" ─────────────────────────
+section.page-section.lb-audience {
+  background: $white !important;
+  padding: 4.5rem 0;
+}
+
+.lb-audience {
+  &__title {
+    text-align: center;
+    color: $navy;
+    margin-bottom: 2.5rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    @media (max-width: 767px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba($navy, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.6rem;
+    }
+
+    &:hover {
+      box-shadow: 0 12px 30px rgba($navy, 0.12);
+    }
+
+    &--buyer {
+      background: linear-gradient(160deg, $white 0%, $soft-aqua 100%);
+
+      h3 { color: $navy; }
+      .lb-audience__text { color: $charcoal; }
+      .lb-audience__eyebrow { color: $aqua-deep; }
+      .lb-audience__icon { background: $aqua; color: $white; }
+      .lb-audience__btn {
+        background: $aqua; color: $navy;
+        &:hover { background: $aqua-deep; color: $white; }
+      }
+    }
+
+    &--practitioner {
+      background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba($champagne, 0.22) 0%, rgba($champagne, 0) 70%),
+        linear-gradient(160deg, lighten($navy, 6%) 0%, $navy 100%);
+
+      h3 { color: $white; }
+      .lb-audience__text { color: rgba($white, 0.88); }
+      .lb-audience__eyebrow { color: $champagne; }
+      .lb-audience__icon { background: $champagne; color: $navy; }
+      .lb-audience__btn {
+        background: $white; color: $navy;
+        &:hover { background: $champagne; color: $navy; }
+      }
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__eyebrow {
+    margin: 0 0 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+    flex-grow: 1;
+  }
+
+  &__btn {
+    border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    font-weight: 700;
+
+    i { margin-left: 0.4rem; transition: transform 0.2s ease; }
+    &:hover i { transform: translateX(3px); }
+  }
+}
+
+// ══ Property Practitioners page ═══════════════════
+// Fixed height (the calculator hero uses vh, which grows on tall screens)
+.calculator-hero.lb-pp-hero {
+  min-height: 0;
+
+  .calculator-hero__inner {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+.lb-pp-hero__actions,
+.lb-pp-refer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.lb-pp-btn-light {
+  background: $white;
+  color: $navy;
+  border: 0;
+
+  &:hover,
+  &:focus {
+    background: $champagne;
+    color: $navy;
+  }
+}
+
+.lb-pp {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 0 0;
+
+  h2 {
+    color: $navy;
+    text-align: center;
+    margin-bottom: 2.25rem;
+  }
+}
+
+.lb-pp-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 991px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 575px) { grid-template-columns: 1fr; }
+}
+
+.lb-pp-benefit {
+  background: $white;
+  border: 1px solid rgba($navy, 0.08);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 16px rgba($navy, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba($navy, 0.14);
+    border-color: rgba($aqua-deep, 0.45);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: $soft-aqua;
+    color: $aqua-deep;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  h3 { color: $navy; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  p { color: $charcoal; margin: 0; line-height: 1.65; }
+}
+
+.lb-pp-how__card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  background: $white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba($navy, 0.08);
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.lb-pp-how__media {
+  position: relative;
+  min-height: 280px;
+
+  img {
+    object-position: 70% 50%; // couple and the keys handover
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.lb-pp-how__body {
+  padding: 2.5rem;
+
+  h2 { text-align: left; margin-bottom: 1.5rem; }
+}
+
+.lb-pp-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba($navy, 0.1);
+
+    &:last-child { border-bottom: 0; padding-bottom: 0; }
+  }
+
+  h3 { color: $navy; font-size: 1.15rem; margin: 0 0 0.3rem; }
+  p { color: $charcoal; margin: 0; line-height: 1.6; }
+
+  // same glass circle as the homepage process steps
+  &__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba($aqua, 0.22) 0%, rgba($aqua, 0.08) 100%);
+    border: 1px solid rgba($aqua, 0.35);
+    color: $aqua-deep;
+    @include heading-font;
+    font-weight: 700;
+    box-shadow: inset 0 1px 1px rgba($white, 0.9), 0 8px 24px rgba($aqua-strong, 0.14);
+  }
+}
+
+.lb-pp-resources__card {
+  background: $soft-aqua;
+  border-radius: 24px;
+  padding: 2.5rem;
+
+  h2 { margin-bottom: 1.5rem; }
+}
+
+.lb-pp-resources__links {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.lb-pp-refer {
+  padding-bottom: 5rem;
+}
+
+.lb-pp-refer__band {
+  text-align: center;
+  border-radius: 24px;
+  padding: 3.5rem 2rem;
+  color: $white;
+  background:
+    radial-gradient(ellipse 55% 80% at 88% 18%, rgba($champagne, 0.35) 0%, rgba($champagne, 0) 70%),
+    radial-gradient(ellipse 60% 90% at 8% 100%, rgba($aqua, 0.3) 0%, rgba($aqua, 0) 70%),
+    linear-gradient(120deg, $navy 0%, darken($aqua-deep, 8%) 60%, $aqua-deep 100%);
+
+  h2 { color: $white; margin-bottom: 0.75rem; }
+  p { color: rgba($white, 0.9); font-size: 1.1rem; }
+  .lb-pp-refer__actions { justify-content: center; }
+}
+
+.lb-pp-refer__note {
+  margin: 1.5rem 0 0;
+
+  a { color: $champagne; font-weight: 700; }
+  a:hover { color: $white; }
+}
+
+// ── Photos: About band and audience cards (Unsplash, see design/image-credits.md) ──
+section.page-section.lb-about-intro {
+  .lb-about-intro__layout--photo {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    .lb-about-intro__inner {
+      text-align: left;
+      max-width: none;
+      margin: 0;
+    }
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+
+      .lb-about-intro__inner { text-align: center; }
+    }
+  }
+
+  .lb-about-intro__media {
+    position: relative;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border-radius: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+    }
+
+    // champagne frame offset behind the photo
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border: 2px solid rgba($champagne, 0.55);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 991px) {
+      max-width: 520px;
+      margin: 0 auto;
+
+      img { aspect-ratio: 4 / 3; }
+    }
+  }
+}
+
+.lb-audience__card {
+  overflow: hidden;
+}
+
+.lb-audience__media {
+  align-self: stretch;   // card uses align-items: flex-start
+  margin: -2.5rem -2.5rem 1.75rem;
+  height: 230px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+}
+
+.lb-audience__card--buyer .lb-audience__media img {
+  object-position: 50% 40%; // keep faces and keys in frame
+}

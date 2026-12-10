@@ -88,7 +88,7 @@ You consent and agree that, if required by FICA, we may:
 #### Data Quality and Your Rights
 **Data Quality:** We take all reasonably practicable steps to ensure your personal information is complete, accurate, and updated regularly.
 
-**Your Rights:** You have the right to know what personal information we hold about you. To receive a copy, please complete an **Information Request Form** via our contact page. You also have the right to ask us to update, correct, or delete your information.
+**Your Rights:** You have the right to know what personal information we hold about you. To receive a copy, email our Information Officer at <a href="mailto:{{ site.email }}?subject=Personal%20information%20request">{{ site.email }}</a> with the subject "Personal information request". We will verify your identity before releasing any information. You also have the right to ask us to update, correct, or delete your information.
 
 **Data Retention:** We may keep your personal information until you ask us to delete it, unless laws like FICA, NCA, or the Long-term Insurance Act require us to keep it.
 

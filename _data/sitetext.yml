@@ -1,14 +1,36 @@
 header:
-  title: "Your home loan,"
-  title_accent: "done right."
-  text: "With over 20 years of banking and credit experience, we compare offers from multiple banks and negotiate on your behalf, so you get the best possible deal."
+  eyebrow: "Building wealth. Creating legacies."
+  title: "Your dream home starts with"
+  title_accent: "the right home loan."
+  text: "One application. Multiple banks. Expert negotiation. At no cost to you."
   image: "/assets/img/hero/hero-cover.jpg?v=20261207"
   image_mobile: "/assets/img/hero/hero-cover-mobile.jpg?v=20261207"
   image_alt: "Two young women dancing and playing guitar in their new home"
   highlights:
-    - title: "20+ years banking & credit expertise"
-    - title: "Multiple banks, one application"
-    - title: "Free bond origination service"
+    - title: "20+ years banking experience"
+    - title: "Multiple banks"
+    - title: "R0 service fee"
+
+# "How can we help you?" - two journeys under the hero
+audience:
+  title: "How can we help you?"
+  cards:
+    - key: buyer
+      icon: "fas fa-home"
+      image: "/assets/img/people/buyers-keys-new-home.jpg"
+      image_alt: "Two excited first-time buyers holding up the keys outside their new home"
+      eyebrow: "For homebuyers"
+      title: "I'm buying a home"
+      text: "Find out what you qualify for and let us negotiate with the banks for you."
+      button: "Start my application"
+    - key: practitioner
+      icon: "fas fa-handshake"
+      image: "/assets/img/people/practitioner-handing-keys.jpg"
+      image_alt: "A property practitioner handing house keys to a smiling couple"
+      eyebrow: "For property practitioners"
+      title: "I'm a property practitioner"
+      text: "Qualify your buyers, reduce financing delays and close more sales."
+      button: "Become a partner"
 
 holding_page:
   construction:
@@ -46,6 +68,7 @@ documents:
       icon: "fas fa-briefcase"
       items:
         - "Copy of ID (both sides)"
+        - "Proof of residential address (not older than 3 months)"
         - "Latest 3 months' payslips"
         - "Latest 3 months' bank statements (account where your salary is deposited)"
         - "Contact phone number"
@@ -56,7 +79,8 @@ documents:
       icon: "fas fa-user-friends"
       items:
         - "Copy of ID (both applicants)"
-        - "Marriage certificate (only if married out of community of property)"
+        - "Proof of residential address (both applicants, not older than 3 months)"
+        - "Marriage certificate (if married) and antenuptial contract (if married out of community of property)"
         - "Latest 3 months' payslips (both applicants)"
         - "Latest 3 months' bank statements (both applicants)"
         - "Divorce decree / settlement (if either applicant was previously married)"
@@ -68,6 +92,7 @@ documents:
       icon: "fas fa-store"
       items:
         - "Copy of ID (both sides)"
+        - "Proof of residential address (not older than 3 months)"
         - "Latest 6 months' business bank statements"
         - "Latest 3 months' personal bank statements"
         - "Latest 2 years' financials (income statement and balance sheet, signed by your accountant)"
@@ -83,6 +108,7 @@ documents:
       icon: "fas fa-chart-line"
       items:
         - "Copy of ID (both sides)"
+        - "Proof of residential address (not older than 3 months)"
         - "Latest 6 months' commission statements / payslips"
         - "Latest 6 months' bank statements"
         - "Contact phone number"
@@ -114,6 +140,8 @@ calculators:
         text: "Estimate repayments"
 
 about:
+  image: "/assets/img/people/family-generations-home.jpg"
+  image_alt: "Three generations of a family smiling together outside their home"
   title: "About Us"
   heading: "Your home loan, done right."
   intro:
@@ -193,3 +221,49 @@ contact:
     lines:
       - "OPEN : 9 AM - 5 PM, MON to FRI"
       - "CLOSED : Sat, Sun & Public Holidays"
+
+# Property Practitioners partner page (/property-practitioners/)
+practitioners:
+  eyebrow: "The Legacy Bonds Partner Network"
+  title: "Your buyers. Our expertise. More successful sales."
+  text: "Partner with a dedicated bond originator who understands qualified buyers, clear communication and keeping property transactions moving."
+  image: "/assets/img/people/practitioner-handing-keys.jpg"
+  image_alt: "A property practitioner handing house keys to a smiling couple"
+  benefits_title: "Why property practitioners partner with us"
+  benefits:
+    - icon: "fas fa-user-check"
+      title: "Qualified buyers"
+      text: "We pre-qualify your buyers early, so you know who can afford the property before you spend time on a deal."
+    - icon: "fas fa-stopwatch"
+      title: "Fewer delays"
+      text: "One complete application, prepared properly the first time, keeps finance from holding up your sale."
+    - icon: "fas fa-comments"
+      title: "Regular updates"
+      text: "With your buyer's consent, we keep you informed on WhatsApp as the application moves through the banks."
+    - icon: "fas fa-headset"
+      title: "Dedicated support"
+      text: "Direct access to Keanon, not a call centre. One person who knows your buyer and your deal."
+    - icon: "fas fa-university"
+      title: "Multiple banks"
+      text: "We submit to multiple banks and negotiate on your buyer's behalf, which improves the chance of approval."
+    - icon: "fas fa-chart-line"
+      title: "Stronger sales pipeline"
+      text: "Buyers who know what they can afford make firmer offers, so more of your deals reach registration."
+  steps_title: "How referring a buyer works"
+  steps:
+    - title: "Refer your buyer"
+      text: "Send us your buyer's name and number on WhatsApp or email. It takes a minute."
+    - title: "We pre-qualify them"
+      text: "We contact your buyer, assess affordability and tell them exactly which documents we need."
+    - title: "We go to multiple banks"
+      text: "One application goes to multiple banks, and we negotiate the best offer for your buyer."
+    - title: "You stay in the loop"
+      text: "With your buyer's consent, we update you through to approval and registration."
+  resources_title: "Support for your listings"
+  resources:
+    - "Document checklists for every type of buyer"
+    - "Affordability, transfer cost and repayment calculators"
+    - "Free pre-approval for buyers at no cost to them or to you"
+    - "Direct WhatsApp line to your bond originator"
+  refer_title: "Have a buyer who needs finance?"
+  refer_text: "Refer your client and let us take care of the home loan process."

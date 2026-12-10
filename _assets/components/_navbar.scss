@@ -258,9 +258,19 @@ $gr-5: 6.572rem;    // 136px
       box-shadow: 0 12px 28px rgba(24, 52, 73, 0.18);
       border-radius: 0.75rem;
 
+      // Bootstrap's navbar-expand-lg forces the menu open from 992px;
+      // keep it collapsed until the toggler opens it, up to 1199px.
       &:not(.show) {
-        display: none;
+        display: none !important;
       }
+
+      &.show {
+        display: block !important;
+      }
+    }
+
+    > .container {
+      flex-wrap: wrap !important;
     }
 
     .navbar-nav {

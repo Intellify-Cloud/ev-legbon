@@ -27,7 +27,11 @@ You can opt-out of Google Analytics here: <https://tools.google.com/dlpage/gaopt
 
 {% else %}
 
-We do not collect any data about you or use any cookies.
+This website does not use analytics, advertising or tracking cookies, and it has no forms that store your information.
+
+To display text, the Site loads fonts from Google Fonts. Google receives your IP address when the page loads, as is normal for any website request.
+
+When you contact us by WhatsApp, email or phone, we receive the information you choose to send us, such as your name, number and documents. We use it only to help with your home loan enquiry, as described in our [Privacy Statement](/privacy-statement/).
 
 {% endif %}
 

@@ -21,7 +21,7 @@ audience:
       image_alt: "Two excited first-time buyers holding up the keys outside their new home"
       eyebrow: "For homebuyers"
       title: "I'm buying a home"
-      text: "Find out what you qualify for and let us negotiate with the banks for you."
+      text: "Whether it's your first home or your next one, find out what you qualify for and let us negotiate with the banks for you."
       button: "Start my application"
     - key: practitioner
       icon: "fas fa-handshake"
@@ -201,6 +201,8 @@ faq:
       answer: "Send us your documents on WhatsApp or email and we'll assess your income, expenses and credit profile. You'll get a clear idea of what you may be able to borrow before you make an offer on a property. There is no charge for this."
     - question: "What documents are needed for a bond application?"
       answer: "It depends on how you earn your income. See the [What we need to get started](#documents) section above for checklists for salary earners, joint applicants, self-employed applicants and commission earners."
+    - question: "Can you help first-time home buyers?"
+      answer: "Yes. Buying your first home is where a bond originator helps most. We explain the process, check what you can afford, tell you which documents you need and submit one application to multiple banks, so you can make an offer with confidence."
     - question: "Do you charge for your service?"
       answer: "No. Our bond origination service is free to you. We're paid by the bank once your home loan is registered."
     - question: "How long does bond approval take?"

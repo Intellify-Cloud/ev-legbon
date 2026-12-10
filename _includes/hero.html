@@ -44,7 +44,7 @@
 
     <a class="hero-card hero-card--contact" href="tel:{{ site.contact.phone_intl }}">
       <span class="hero-card__avatar">
-        <img src="{{ site.contact.photo | relative_url }}" alt="" onerror="this.remove()">
+        <img src="{{ site.contact.photo | relative_url }}" alt="{{ site.contact.name }}, {{ site.contact.role }}" onerror="this.remove()">
         KA
       </span>
       <span><small>Speak to {{ site.contact.name | split: ' ' | first }}</small><strong>{{ site.contact.phone }}</strong></span>

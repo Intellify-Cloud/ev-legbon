@@ -27,6 +27,8 @@ These are the points we need from you, Keanon or evo before the website goes liv
 
 ## Launch
 
+- [ ] **Test WhatsApp on a phone.** We checked that every WhatsApp button uses 081 481 4388 with the right opening message. Please tap "Get My Free Pre-Approval" on your phone once and confirm the chat opens with Keanon.
+- [ ] **Callback form (optional).** The audit suggests a "Request a callback" form. A static website needs a form service (for example Jotform, which could also run the future pre-approval process). Please confirm if you want this now or with the pre-approval phase.
 - [ ] **Domain.** Please arrange access to the legacybonds.co.za domain settings (DNS) so we can point www.legacybonds.co.za to the website.
 - [ ] **Website statistics (optional).** Do you want Google Analytics to track visits and pre-approval clicks? If yes, we'll set it up and update the privacy policy to match.
 

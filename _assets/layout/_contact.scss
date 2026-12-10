@@ -384,3 +384,15 @@
   font-style: italic;
   color: $gray-600;
 }
+
+// Phones: hide the large clock watermark (it sits on the heading) and
+// stack the call / email / WhatsApp tiles so the number and email fit.
+@media (max-width: 575px) {
+  .office-hours-decor {
+    display: none;
+  }
+
+  .contact-section .quick-actions {
+    grid-template-columns: 1fr;
+  }
+}

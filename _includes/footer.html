@@ -17,15 +17,16 @@
     <h5>Quick Links</h5>
     <ul>
       {%- for link in site.data.navigation.nav -%}
+      {%- if link.children -%}{%- assign items = link.children -%}{%- else -%}{%- assign items = "" | split: "" | push: link -%}{%- endif -%}
+      {%- for item in items -%}
       <li>
-        {%- if link.url -%}
-          <a href="{{ link.url }}">{{ link.title }}</a>
-        {%- elsif link.section -%}
-          <a href="{{ site.baseurl }}/#{{ link.section }}">{{ link.title }}</a>
-        {%- else -%}
-          <a href="#">{{ link.title }}</a>
+        {%- if item.url -%}
+          <a href="{{ item.url }}">{{ item.title }}</a>
+        {%- elsif item.section -%}
+          <a href="{{ site.baseurl }}/#{{ item.section }}">{{ item.title }}</a>
         {%- endif -%}
       </li>
+      {%- endfor -%}
       {%- endfor -%}
     </ul>
   </div>

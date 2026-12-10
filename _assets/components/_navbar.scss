@@ -217,11 +217,24 @@ $gr-5: 6.572rem;    // 136px
 
     .navbar-nav {
       flex-direction: row;
-      gap: 0.15rem;
+      gap: 0;
 
-      .nav-link {
-        font-size: 0.96rem;
+      // Seven items since the section 12 menu; tighter spacing so the
+      // "Get Pre-Approved" button stays on screen down to 1200px
+      .nav-item .nav-link {
+        font-size: 0.92rem;
+        letter-spacing: 0.01em;
+        padding: 0.75rem 0.55rem;
+
+        &::after {
+          left: 0.55rem;
+          right: 0.55rem;
+        }
       }
+    }
+
+    .nav-cta {
+      margin-left: 0.75rem;
     }
 
     .navbar-toggler {
@@ -363,4 +376,62 @@ $gr-5: 6.572rem;    // 136px
   left: 0;
   width: 100%;
   z-index: 1000;
+}
+
+// ── Resources dropdown ─────────────────────────────────
+#mainNav .nav-dropdown {
+  .nav-dropdown__chevron {
+    font-size: 0.7em;
+    margin-left: 0.25em;
+    vertical-align: 0.1em;
+    transition: transform 0.2s ease;
+  }
+
+  &.show .nav-dropdown__chevron {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-menu {
+    border: 1px solid rgba($navy, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba($navy, 0.14);
+    padding: 0.5rem 0;
+    min-width: 13rem;
+  }
+
+  .dropdown-item {
+    color: $navy;
+    font-size: 0.95rem;
+    padding: 0.6rem 1.25rem;
+
+    &:hover,
+    &:focus {
+      background: $soft-aqua;
+      color: $aqua-deep;
+    }
+  }
+
+  // Desktop: open on hover as well as click
+  @media (min-width: $bp-lg) {
+    &:hover > .dropdown-menu {
+      display: block;
+      margin-top: 0;
+    }
+  }
+
+  // Mobile/tablet menu: show the sub-items inline, indented
+  @media (max-width: 1199px) {
+    .dropdown-menu {
+      position: static;
+      float: none;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .dropdown-item {
+      padding: 0.7rem 2.5rem;
+    }
+  }
 }

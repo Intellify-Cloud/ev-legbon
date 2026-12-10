@@ -29,6 +29,20 @@
     <div class="collapse navbar-collapse" id="navbarResponsive">
       <ul class="navbar-nav ml-auto">
         {%- for link in site.data.navigation.nav -%}
+        {%- if link.children -%}
+        <li class="nav-item dropdown nav-dropdown">
+          <a class="nav-link" href="#" id="nav-{{ link.title | slugify }}" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{ link.title }} <i class="fas fa-chevron-down nav-dropdown__chevron" aria-hidden="true"></i></a>
+          <div class="dropdown-menu" aria-labelledby="nav-{{ link.title | slugify }}">
+            {%- for child in link.children -%}
+            {%- if child.url -%}
+            <a class="dropdown-item" href="{{ child.url }}">{{ child.title }}</a>
+            {%- else -%}
+            <a class="dropdown-item js-scroll-trigger" href="{{ site.baseurl }}/#{{ child.section }}">{{ child.title }}</a>
+            {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </li>
+        {%- else -%}
         <li class="nav-item">
           {%- if link.url -%}
             <a class="nav-link js-scroll-trigger" href="{{ link.url }}">{{ link.title }}</a>
@@ -38,10 +52,11 @@
             <a class="nav-link js-scroll-trigger" href="#">{{ link.title }}</a>
           {%- endif -%}
         </li>
+        {%- endif -%}
         {%- endfor -%}
         <li class="nav-item"><a class="nav-link" href="/contact/">Contact</a></li>
       </ul>
-      <a class="nav-link nav-cta" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>&nbsp;Free Pre-Approval</a>
+      <a class="nav-link nav-cta" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i>&nbsp;Get Pre-Approved</a>
     </div>
 
   </div>

@@ -4,8 +4,7 @@ title: Bond Affordability Calculator
 description: Estimate how much you may qualify to borrow for a home loan in South Africa using the Legacy Bonds affordability calculator.
 background: white
 calculator: affordability
-iframe_class: afford-calc
-iframe_src: https://www.ooba.co.za/calculators/affordability-calculator?iframe=true&iftype=evogroup
+calculator_include: calc-affordability.html
 permalink: /affordability-calculator/
 ---
 

@@ -14,10 +14,10 @@
 
 <section class="calculator-guide">
   <div class="calculator-guide__intro">
-    <div>
+    <div class="calculator-guide__card">
       <h2>What this calculator helps with</h2>
       <p>{{ calc.intro }}</p>
-      <p>{{ calc.goal }}</p>
+      {% if calc.goal %}<p>{{ calc.goal }}</p>{% endif %}
     </div>
 
     <ul class="calculator-guide__list">
@@ -27,9 +27,13 @@
     </ul>
   </div>
 
+  {% if page.calculator_include %}
+  {% include {{ page.calculator_include }} %}
+  {% else %}
   <div class="calculator-frame" aria-label="{{ calc.title }}">
     <iframe class="{{ page.iframe_class }}" frameborder="0" src="{{ page.iframe_src }}" title="{{ calc.title }}"></iframe>
   </div>
+  {% endif %}
 </section>
 
 <section class="calculator-faq">

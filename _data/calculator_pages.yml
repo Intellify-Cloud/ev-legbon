@@ -19,13 +19,18 @@ bond:
       answer: "If the payment looks workable, speak to us about pre-approval. We can help you see what the banks may offer."
 
 affordability:
+  # Calculator settings: update the rate when the Reserve Bank changes prime
+  settings:
+    rate: 10.75          # prime lending rate (%), as at 10 December 2026
+    max_ratio: 0.30      # bond repayment cap as a share of gross income
+    term: 20             # default loan term (years)
+    terms: [10, 15, 20, 25, 30]
   eyebrow: "Can I afford it?"
   title: "Bond Affordability Calculator"
   summary: "Work out a rough price range before you start viewing homes."
-  intro: "Add your income, expenses, and loan details. The calculator gives you an estimate of how much you may be able to borrow."
-  goal: "This page helps you avoid guessing. It gives you a starting point for what price range may suit your budget."
+  intro: "Add your income and expenses to see roughly how much you could borrow, and the price range that suits your budget."
   highlights:
-    - "Check a possible loan amount."
+    - "Estimate a possible loan amount."
     - "See how expenses affect affordability."
     - "Shop for homes with more confidence."
   faqs:
@@ -39,11 +44,70 @@ affordability:
       answer: "Use it before you view homes or make an offer. It helps you focus on properties that match your budget."
 
 transfer:
+  # Calculator settings - check these each year
+  settings:
+    vat: 0.15
+    # SARS transfer duty 2026/27 (unchanged from 1 April 2025): [from, base, rate]
+    duty:
+      - [1210000, 0, 0.03]
+      - [1663800, 13614, 0.06]
+      - [2329300, 53544, 0.08]
+      - [2994800, 106784, 0.11]
+      - [13310000, 1241456, 0.13]
+    # LSSA attorney fee guideline from 1 July 2026, excl. VAT: [from, base, step, per step]
+    attorney:
+      - [0, 6875, 0, 0]
+      - [100000, 6875, 50000, 1100]
+      - [500000, 15675, 100000, 2120]
+      - [1000000, 26275, 200000, 2120]
+      - [5000000, 68675, 1000000, 5340]
+    # Deeds Office fees from 1 April 2026: [up to, fee]; 0 = no upper limit
+    deeds_transfer:
+      - [100000, 50]
+      - [200000, 114]
+      - [300000, 727]
+      - [600000, 956]
+      - [800000, 1346]
+      - [1000000, 1546]
+      - [2000000, 1738]
+      - [4000000, 2408]
+      - [6000000, 2922]
+      - [8000000, 3480]
+      - [10000000, 4068]
+      - [15000000, 4844]
+      - [20000000, 5818]
+      - [0, 7751]
+    deeds_bond:
+      - [150000, 561]
+      - [300000, 727]
+      - [600000, 956]
+      - [800000, 1346]
+      - [1000000, 1546]
+      - [2000000, 1738]
+      - [4000000, 2408]
+      - [6000000, 2922]
+      - [8000000, 3480]
+      - [10000000, 4068]
+      - [15000000, 4844]
+      - [20000000, 5818]
+      - [30000000, 6781]
+      - [0, 9690]
+    # Bank initiation fee incl. VAT (R5 250 + VAT), by who is buying.
+    # Some banks charge companies and trusts more: confirm with evo.
+    initiation_fee:
+      person: 6037.50
+      trust: 6037.50
+      company: 6037.50
+      cc: 6037.50
+    # Estimated post & petties incl. VAT, by ownership type: confirm with the attorneys
+    petties_transfer:
+      freehold: 2200
+      sectional: 2200
+    petties_bond: 1800
   eyebrow: "Upfront buying costs"
   title: "Transfer Cost Calculator"
   summary: "See the extra once-off costs that come with buying a home."
-  intro: "A home purchase is more than the selling price. This calculator estimates transfer costs, bond registration costs, and related fees."
-  goal: "This page helps you plan the cash you may need before registration, so the once-off costs do not surprise you."
+  intro: "Add the price and your bond amount to see the once-off costs of buying, on top of the price itself."
   highlights:
     - "Estimate transfer and registration costs."
     - "Plan cash needed on top of your deposit."

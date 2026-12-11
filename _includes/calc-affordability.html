@@ -1,0 +1,152 @@
+{%- comment -%}
+  Bond affordability calculator (replaces the ooba iframe).
+  Method: the bank-style repayment limit is the lower of
+    - a share of gross income (settings.max_ratio, 30%), and
+    - net income minus monthly expenses.
+  That repayment is turned into a loan amount at the chosen rate and term.
+  Rate, ratio and default term live in _data/calculator_pages.yml.
+{%- endcomment -%}
+{% assign s = site.data.calculator_pages.affordability.settings %}
+<div class="lb-calc" id="afford-calc"
+     data-rate="{{ s.rate }}" data-ratio="{{ s.max_ratio }}">
+  <form class="lb-calc__form" novalidate onsubmit="return false;">
+    <h2 class="lb-calc__heading">Your details</h2>
+
+    <div class="lb-calc__field">
+      <label for="ac-gross">Gross monthly income</label>
+      <p class="lb-calc__hint">Before tax. If you're buying together, add both incomes.</p>
+      <div class="lb-calc__input lb-calc__input--rand">
+        <span aria-hidden="true">R</span>
+        <input id="ac-gross" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+
+    <div class="lb-calc__field">
+      <label for="ac-net">Net monthly income</label>
+      <p class="lb-calc__hint">What you take home after tax and deductions.</p>
+      <div class="lb-calc__input lb-calc__input--rand">
+        <span aria-hidden="true">R</span>
+        <input id="ac-net" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+
+    <div class="lb-calc__field">
+      <label for="ac-exp">Total monthly expenses</label>
+      <p class="lb-calc__hint">Living costs plus debt repayments (car, cards, loans). Leave out your current rent.</p>
+      <div class="lb-calc__input lb-calc__input--rand">
+        <span aria-hidden="true">R</span>
+        <input id="ac-exp" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+
+    <div class="lb-calc__field">
+      <label for="ac-dep">Deposit <span class="lb-calc__optional">(optional)</span></label>
+      <div class="lb-calc__input lb-calc__input--rand">
+        <span aria-hidden="true">R</span>
+        <input id="ac-dep" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+
+    <div class="lb-calc__row">
+      <div class="lb-calc__field">
+        <label for="ac-rate">Interest rate</label>
+        <div class="lb-calc__input lb-calc__input--pct">
+          <input id="ac-rate" type="text" inputmode="decimal" autocomplete="off" value="{{ s.rate }}">
+          <span aria-hidden="true">%</span>
+        </div>
+      </div>
+
+      <div class="lb-calc__field">
+        <label for="ac-term">Loan term</label>
+        <div class="lb-calc__input">
+          <select id="ac-term">
+            {% for t in s.terms %}
+            <option value="{{ t }}"{% if t == s.term %} selected{% endif %}>{{ t }} years</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="lb-calc__result" aria-live="polite">
+    <p class="lb-calc__result-label">You may qualify for a home loan of</p>
+    <p class="lb-calc__result-value" data-out="loan">R 0</p>
+
+    <dl class="lb-calc__breakdown">
+      <div><dt>Estimated purchase price</dt><dd data-out="price">R 0</dd></div>
+      <div><dt>Monthly repayment</dt><dd data-out="repay">R 0</dd></div>
+    </dl>
+
+    <p class="lb-calc__note" data-out="note">Add your income and expenses to see an estimate.</p>
+
+    <p class="lb-calc__disclaimer">This is only an estimate, not a final offer. The final amount depends on the bank, your credit record, your documents and the bank's own checks.</p>
+  </div>
+</div>
+
+<div class="lb-calc-cta">
+  <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"
+     href="https://api.whatsapp.com/send?phone={{ site.contact.whatsapp }}&text={{ site.contact.whatsapp_message }}">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i> Get My Free Pre-Approval
+  </a>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('afford-calc');
+  if (!root) return;
+  var ratio = parseFloat(root.getAttribute('data-ratio')) || 0.3;
+  var $ = function (id) { return document.getElementById(id); };
+  var out = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
+  var money = ['ac-gross', 'ac-net', 'ac-exp', 'ac-dep'];
+
+  function num(el) {
+    var v = parseFloat(String(el.value).replace(/[^0-9.]/g, ''));
+    return isNaN(v) ? 0 : v;
+  }
+  function rand(n) {
+    return 'R ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function group(el) {
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    el.value = digits ? Number(digits).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+  }
+
+  function calc() {
+    var gross = num($('ac-gross')), net = num($('ac-net')), exp = num($('ac-exp'));
+    var dep = num($('ac-dep')), rate = num($('ac-rate')), years = parseInt($('ac-term').value, 10);
+    var note = out('note');
+
+    if (!gross || !net) {
+      ['loan', 'price', 'repay'].forEach(function (k) { out(k).textContent = 'R 0'; });
+      note.textContent = 'Add your income and expenses to see an estimate.';
+      return;
+    }
+
+    var byIncome = gross * ratio;
+    var leftOver = net - exp;
+    var repay = Math.max(0, Math.min(byIncome, leftOver));
+    var i = rate / 100 / 12, n = years * 12;
+    var loan = i > 0 ? repay * (1 - Math.pow(1 + i, -n)) / i : repay * n;
+
+    out('loan').textContent = rand(loan);
+    out('price').textContent = rand(loan + dep);
+    out('repay').textContent = rand(repay);
+
+    if (repay <= 0) {
+      note.textContent = 'Your expenses use up your take-home pay, so a bank is unlikely to approve a bond right now. Chat to us about improving your affordability.';
+    } else if (leftOver < byIncome) {
+      note.textContent = 'Your monthly expenses are the limit here. Paying down debt could raise the amount you qualify for.';
+    } else {
+      note.textContent = 'Banks usually cap your bond repayment at about ' + Math.round(ratio * 100) + '% of your gross income.';
+    }
+  }
+
+  money.forEach(function (id) {
+    $(id).addEventListener('input', function () { group(this); calc(); });
+  });
+  $('ac-rate').addEventListener('input', calc);
+  $('ac-term').addEventListener('change', calc);
+  calc();
+})();
+</script>

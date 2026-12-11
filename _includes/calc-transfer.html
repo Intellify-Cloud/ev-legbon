@@ -1,0 +1,174 @@
+{%- comment -%}
+  Transfer and bond cost calculator (replaces the ooba iframe).
+  Every rate and fee lives in _data/calculator_pages.yml under transfer.settings:
+  SARS transfer duty, the LSSA attorney fee guideline, Deeds Office fees,
+  the bank initiation fee and the post & petties estimates.
+{%- endcomment -%}
+{% assign s = site.data.calculator_pages.transfer.settings %}
+<div class="lb-calc" id="transfer-calc">
+  <form class="lb-calc__form" novalidate onsubmit="return false;">
+    <h2 class="lb-calc__heading">Your details</h2>
+
+    <div class="lb-calc__field">
+      <label for="tc-price">Purchase price</label>
+      <div class="lb-calc__input lb-calc__input--rand">
+        <span aria-hidden="true">R</span>
+        <input id="tc-price" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+
+    <fieldset class="lb-calc__field">
+      <legend>Type of property ownership</legend>
+      <div class="lb-calc__choices">
+        <label><input type="radio" name="tc-type" value="freehold" checked><span>Freehold</span></label>
+        <label><input type="radio" name="tc-type" value="sectional"><span>Sectional title</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="lb-calc__field">
+      <legend>Is the seller registered for VAT?</legend>
+      <div class="lb-calc__choices">
+        <label><input type="radio" name="tc-vat" value="yes"><span>Yes</span></label>
+        <label><input type="radio" name="tc-vat" value="no" checked><span>No</span></label>
+      </div>
+    </fieldset>
+
+    <div class="lb-calc__field">
+      <label for="tc-buyer">Who is buying?</label>
+      <div class="lb-calc__input">
+        <select id="tc-buyer">
+          <option value="" selected disabled>-- Please select --</option>
+          <option value="person">Natural person</option>
+          <option value="trust">Trust</option>
+          <option value="company">Company</option>
+          <option value="cc">Close corporation</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="lb-calc__field">
+      <label for="tc-bond">Bond amount</label>
+      <p class="lb-calc__hint">The amount you'll borrow. Leave it at 0 if you're paying cash.</p>
+      <div class="lb-calc__input lb-calc__input--rand">
+        <span aria-hidden="true">R</span>
+        <input id="tc-bond" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+  </form>
+
+  <div class="lb-calc__result" aria-live="polite">
+    <p class="lb-calc__result-label">Total once-off costs</p>
+    <p class="lb-calc__result-value" data-out="total">R 0</p>
+
+    <p class="lb-calc__group">Transfer costs</p>
+    <dl class="lb-calc__breakdown">
+      <div><dt>Transfer duty <sup>**</sup></dt><dd data-out="duty">R 0</dd></div>
+      <div><dt>Attorney fees (incl. VAT)</dt><dd data-out="t-att">R 0</dd></div>
+      <div><dt>Deeds Office fee</dt><dd data-out="t-deeds">R 0</dd></div>
+      <div><dt>Post &amp; petties <sup>***</sup></dt><dd data-out="t-pet">R 0</dd></div>
+      <div class="lb-calc__subtotal"><dt>Total transfer costs</dt><dd data-out="t-total">R 0</dd></div>
+    </dl>
+
+    <p class="lb-calc__group">Bond costs</p>
+    <dl class="lb-calc__breakdown">
+      <div><dt>Attorney fees (incl. VAT)</dt><dd data-out="b-att">R 0</dd></div>
+      <div><dt>Deeds Office fee</dt><dd data-out="b-deeds">R 0</dd></div>
+      <div><dt>Bank initiation fee <sup>*</sup></dt><dd data-out="b-init">R 0</dd></div>
+      <div><dt>Post &amp; petties <sup>***</sup></dt><dd data-out="b-pet">R 0</dd></div>
+      <div class="lb-calc__subtotal"><dt>Total bond costs</dt><dd data-out="b-total">R 0</dd></div>
+    </dl>
+  </div>
+</div>
+
+<div class="lb-calc-notes">
+  <p><sup>*</sup> The bank initiation fee is a once-off fee the bank charges to set up your home loan. You can usually add it to your bond. Some banks charge more when a company or trust is buying.</p>
+  <p><sup>**</sup> If the seller is registered for VAT (for example, a developer selling a new home), VAT is included in the purchase price and you don't pay transfer duty.</p>
+  <p><sup>***</sup> Post &amp; petties are estimates. They depend on the property and the attorney's firm.</p>
+  <p><strong>Please note:</strong> this is a general estimate only. It doesn't include rates and taxes, sectional title levies or other costs that depend on the property. It does include the bank's initiation fee, which some other calculators leave out, so compare like for like.</p>
+</div>
+
+<div class="lb-calc-cta">
+  <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"
+     href="https://api.whatsapp.com/send?phone={{ site.contact.whatsapp }}&text={{ site.contact.whatsapp_message }}">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i> Get My Free Pre-Approval
+  </a>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('transfer-calc');
+  if (!root) return;
+  var S = {{ s | jsonify }};
+  var $ = function (id) { return document.getElementById(id); };
+  var out = function (k, v) { root.querySelector('[data-out="' + k + '"]').textContent = rand(v); };
+
+  function num(el) {
+    var v = parseFloat(String(el.value).replace(/[^0-9.]/g, ''));
+    return isNaN(v) ? 0 : v;
+  }
+  function rand(n) {
+    return 'R ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function group(el) {
+    var digits = String(el.value).replace(/[^0-9]/g, '');
+    el.value = digits ? Number(digits).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+  }
+
+  // SARS transfer duty: [from, base, rate] - duty = base + rate x (value - from)
+  function duty(v) {
+    var d = 0;
+    S.duty.forEach(function (b) { if (v > b[0]) d = b[1] + b[2] * (v - b[0]); });
+    return d;
+  }
+  // LSSA guideline attorney fee (excl. VAT): [from, base, step, per-step]
+  function attorney(v) {
+    if (!v) return 0;
+    var f = 0;
+    S.attorney.forEach(function (b) {
+      if (v > b[0] || b[0] === 0) f = b[1] + (b[2] ? Math.ceil(Math.max(0, v - b[0]) / b[2]) * b[3] : 0);
+    });
+    return f;
+  }
+  // Deeds Office fee table: [up to, fee] - last row has no limit
+  function deeds(v, table) {
+    if (!v) return 0;
+    for (var i = 0; i < table.length; i++) {
+      if (!table[i][0] || v <= table[i][0]) return table[i][1];
+    }
+    return 0;
+  }
+
+  function calc() {
+    var price = num($('tc-price')), bond = num($('tc-bond'));
+    var vat = 1 + S.vat;
+    var type = root.querySelector('input[name="tc-type"]:checked').value;
+    var sellerVat = root.querySelector('input[name="tc-vat"]:checked').value === 'yes';
+    var buyer = $('tc-buyer').value || 'person';
+
+    // A VAT-registered seller charges VAT in the price instead of transfer duty
+    var tDuty = price && !sellerVat ? duty(price) : 0;
+    var tAtt = attorney(price) * vat;
+    var tDeeds = deeds(price, S.deeds_transfer);
+    var tPet = price ? S.petties_transfer[type] : 0;
+    var tTotal = tDuty + tAtt + tDeeds + tPet;
+
+    var bAtt = attorney(bond) * vat;
+    var bDeeds = deeds(bond, S.deeds_bond);
+    var bInit = bond ? S.initiation_fee[buyer] : 0;
+    var bPet = bond ? S.petties_bond : 0;
+    var bTotal = bAtt + bDeeds + bInit + bPet;
+
+    out('duty', tDuty); out('t-att', tAtt); out('t-deeds', tDeeds); out('t-pet', tPet); out('t-total', tTotal);
+    out('b-att', bAtt); out('b-deeds', bDeeds); out('b-init', bInit); out('b-pet', bPet); out('b-total', bTotal);
+    out('total', tTotal + bTotal);
+  }
+
+  ['tc-price', 'tc-bond'].forEach(function (id) {
+    $(id).addEventListener('input', function () { group(this); calc(); });
+  });
+  root.querySelectorAll('input[type="radio"], select').forEach(function (el) {
+    el.addEventListener('change', calc);
+  });
+  calc();
+})();
+</script>

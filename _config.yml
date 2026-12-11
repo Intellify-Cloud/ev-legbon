@@ -49,6 +49,10 @@ exclude:
   - assets/img/hero/hero-box.jpg
   - assets/img/hero/hero-box-focus.jpg
   - assets/img/hero/hero-girls-dancing.png
+  - assets/img/hero/hero-cover.jpg
+  - assets/img/hero/hero-cover-mobile.jpg
+  - assets/img/hero/hero-family.png
+  - assets/img/hero/hero-family2.png
   - assets/img/practitioners
   - assets/img/pdf
   - assets/img/services/stepes_v2.jpg
@@ -87,6 +91,7 @@ contact:
 
 social:
   facebook: https://www.facebook.com/profile.php?id=61596919097803
+  instagram: https://www.instagram.com/legacybonds2026/
 
 # Place the evo consent form PDF at this path
 consent_form: /assets/docs/Legacy_Bonds_Power_of_Attorney.pdf

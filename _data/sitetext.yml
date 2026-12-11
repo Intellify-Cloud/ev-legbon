@@ -1,15 +1,15 @@
 header:
-  eyebrow: "Building wealth. Creating legacies."
+  eyebrow: "BUILDING WEALTH. CREATING LEGACIES."
   title: "Your dream home starts with"
   title_accent: "the right home loan."
   text: "One application. Multiple banks. Expert negotiation. At no cost to you."
-  image: "/assets/img/hero/hero-cover.jpg?v=20261207"
-  image_mobile: "/assets/img/hero/hero-cover-mobile.jpg?v=20261207"
-  image_alt: "Two young women dancing and playing guitar in their new home"
+  image: "/assets/img/hero/hero-family.jpg?v=20261211c"
+  image_mobile: "/assets/img/hero/hero-family-mobile.jpg?v=20261211c"
+  image_alt: "A laughing family with two children among moving boxes in their new home"
   highlights:
-    - title: "20+ years banking experience"
-    - title: "Multiple banks"
-    - title: "R0 service fee"
+    - title: "20+ YEARS BANKING EXPERIENCE"
+    - title: "MULTIPLE BANKS"
+    - title: "R0 SERVICE FEE"
 
 # "How can we help you?" - two journeys under the hero
 audience:
@@ -69,8 +69,10 @@ documents:
       items:
         - "Copy of ID (both sides)"
         - "Proof of residential address (not older than 3 months)"
-        - "Latest 3 months' payslips"
-        - "Latest 3 months' bank statements (account where your salary is deposited)"
+        - "Latest 3 months payslips"
+        - "Latest 3 months bank statements (account where your salary is deposited)"
+        - "Marital status"
+        - "Number of years with your current employer"
         - "Contact phone number"
         - "Email address"
         - "OTP / Offer to Purchase (if a property has already been identified)"
@@ -81,8 +83,9 @@ documents:
         - "Copy of ID (both applicants)"
         - "Proof of residential address (both applicants, not older than 3 months)"
         - "Marriage certificate (if married) and antenuptial contract (if married out of community of property)"
-        - "Latest 3 months' payslips (both applicants)"
-        - "Latest 3 months' bank statements (both applicants)"
+        - "Latest 3 months payslips (both applicants)"
+        - "Latest 3 months bank statements (both applicants)"
+        - "Number of years with your current employer (both applicants)"
         - "Divorce decree / settlement (if either applicant was previously married)"
         - "Contact phone number"
         - "Email address"
@@ -93,10 +96,10 @@ documents:
       items:
         - "Copy of ID (both sides)"
         - "Proof of residential address (not older than 3 months)"
-        - "Latest 6 months' business bank statements"
-        - "Latest 3 months' personal bank statements"
-        - "Latest 2 years' financials (income statement and balance sheet, signed by your accountant)"
-        - "Latest 2 years' ITR / tax returns"
+        - "Latest 6 months business bank statements"
+        - "Latest 3 months personal bank statements"
+        - "Latest 2 years financials (income statement and balance sheet, signed by your accountant)"
+        - "Latest 2 years ITR / tax returns"
         - "CIPC company registration documents (if applicable)"
         - "Management accounts (not older than 2 months)"
         - "Accountant's letter (confirming income and business viability)"
@@ -109,8 +112,9 @@ documents:
       items:
         - "Copy of ID (both sides)"
         - "Proof of residential address (not older than 3 months)"
-        - "Latest 6 months' commission statements / payslips"
-        - "Latest 6 months' bank statements"
+        - "Latest 6 months commission statements / payslips"
+        - "Latest 6 months bank statements"
+        - "Number of years with your current employer"
         - "Contact phone number"
         - "Email address"
         - "OTP / Offer to Purchase (if a property has already been identified)"
@@ -163,7 +167,7 @@ about:
   cta_text: "Let's talk about your home loan. Get in touch today and take the first step toward your new home with confidence."
 
 clients:
-  title: "One application. Multiple banks."
+  title: "One Application. Multiple Banks."
   text: "We submit your application to the leading South African banks, helping you compare offers and choose the option that fits best."
   section: clients
   list:

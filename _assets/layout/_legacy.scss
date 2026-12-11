@@ -54,14 +54,16 @@ $whatsapp-green: $whatsapp;
     text-decoration: underline;
   }
 
-  // Two even columns, filled top-to-bottom (left side first)
+  // Two columns, filled top-to-bottom (left side first). Each column flows
+  // on its own, so a wrapped item never leaves a gap in the other column.
   &--split {
     @media (min-width: $bp-md) {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: repeat(var(--rows, 3), auto);
-      grid-auto-flow: column;
+      columns: 2;
       column-gap: 2.5rem;
+
+      li {
+        break-inside: avoid;
+      }
     }
   }
 
@@ -181,6 +183,12 @@ section.page-section.lb-about-intro {
       margin: 0;
     }
 
+    // Middle card: soft aqua, so the row reads white / soft aqua / navy
+    &:nth-child(2):not(&--why) {
+      background: linear-gradient(160deg, $soft-aqua 0%, darken($soft-aqua, 5%) 100%);
+      border: 1px solid rgba($aqua, 0.25);
+    }
+
     &--why {
       background: $primary;
 
@@ -188,9 +196,16 @@ section.page-section.lb-about-intro {
         color: $white;
       }
 
+      // Even spacing between items: a clear gap between points,
+      // tighter lines within a wrapped point
       .lb-checklist li {
         color: rgba($white, 0.9);
-        padding: 0.35rem 0;
+        padding: 0.45rem 0;
+        line-height: 1.45;
+      }
+
+      .lb-checklist i {
+        margin-top: 0.25rem;
       }
     }
   }

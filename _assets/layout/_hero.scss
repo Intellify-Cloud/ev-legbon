@@ -13,7 +13,7 @@ header.hero {
   align-items: center;
   // Never shorter than the photo at full width (1600x660 = 41.25vw),
   // so the photo is never cropped at the sides.
-  min-height: max(660px, 41.25vw);
+  min-height: max(660px, 40vw); // matches hero-family.jpg (1600 x 640)
   padding: 120px 0 70px;
   background: $white;
   color: $brand-grey;
@@ -31,7 +31,7 @@ header.hero {
       left: 0;
       right: 0;
       bottom: 0;
-      aspect-ratio: 1600 / 660;
+      aspect-ratio: 1600 / 640;
       background-image: var(--hero-image);
       background-size: cover;
       background-position: center;
@@ -46,10 +46,10 @@ header.hero {
       inset: 0;
       background:
         linear-gradient(90deg,
-          rgba(255, 255, 255, 0.96) 0%,
-          rgba(255, 255, 255, 0.9) 30%,
-          rgba(255, 255, 255, 0.5) 40%,
-          rgba(255, 255, 255, 0) 50%);
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(255, 255, 255, 0.8) 28%,
+          rgba(255, 255, 255, 0.35) 42%,
+          rgba(255, 255, 255, 0) 56%);
     }
   }
 

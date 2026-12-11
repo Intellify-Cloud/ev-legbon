@@ -2,8 +2,7 @@ bond:
   eyebrow: "Monthly payment check"
   title: "Bond Repayment Calculator"
   summary: "See what a home loan could cost you each month before you fall in love with a property."
-  intro: "Type in the home price, deposit, interest rate, and loan term. The calculator gives you a quick monthly repayment estimate so you can see if the number feels comfortable."
-  goal: "This page helps you answer one simple question: if I buy at this price, what might I pay the bank every month?"
+  intro: "Add the price, deposit, rate and term to see what you might pay the bank each month."
   highlights:
     - "Estimate your monthly bond payment."
     - "Test different deposits and interest rates."

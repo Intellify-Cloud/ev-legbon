@@ -425,6 +425,15 @@ section.page-section.lb-about-intro {
   font-weight: 700;
   padding: 0.95rem 1.4rem;
   background: rgba($white, 0.85);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  // Hover: a slightly darker light wash, text stays dark
+  &:hover,
+  &:focus {
+    background: darken($soft-aqua, 6%);
+    border-color: $navy;
+    color: $navy;
+  }
 }
 
 // ── "How can we help you?" ─────────────────────────

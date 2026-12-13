@@ -1,0 +1,18 @@
+<!-- Main contact profile -->
+<div class="lb-profile">
+  <div class="lb-profile__photo">
+    <img src="{{ site.contact.photo | relative_url }}" alt="{{ site.contact.name }}, {{ site.contact.role }}" loading="lazy"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+    <span class="lb-profile__initials" aria-hidden="true">KA</span>
+  </div>
+  <div class="lb-profile__info">
+    <p class="lb-eyebrow">Your bond originator</p>
+    <h3 class="lb-profile__name">{{ site.contact.name }}</h3>
+    <p class="lb-profile__role">{{ site.contact.role }}</p>
+    <ul class="lb-profile__links">
+      <li><a href="tel:{{ site.contact.phone_intl }}"><i class="fas fa-phone" aria-hidden="true"></i> {{ site.contact.phone }}</a></li>
+      <li><a href="mailto:{{ site.contact.email }}?subject=Home%20loan%20enquiry"><i class="fas fa-envelope" aria-hidden="true"></i> {{ site.contact.email }}</a></li>
+      <li><a href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.whatsapp_message }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp Keanon</a></li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,437 @@
+// ======================================================
+// components/_navbar.scss
+// Golden-ratio proportioned, modern fixed navbar
+// Base unit: 1rem → ×1.618 scale
+// ======================================================
+
+// Golden ratio scale
+$gr-1: 1rem;        // 16px
+$gr-2: 1.618rem;    // 26px
+$gr-3: 2.618rem;    // 42px
+$gr-4: 4.236rem;    // 68px
+$gr-5: 6.572rem;    // 136px
+
+#mainNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom: none;
+  box-shadow: none;
+  padding: 0;
+  height: 88px;
+  z-index: 1030;
+  transition: transform 0.35s ease, opacity 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+
+  &.navbar-shrink {
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 6px 20px rgba(24, 52, 73, 0.08);
+  }
+
+  &.nav-hidden {
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  // Let Bootstrap handle the container layout
+  .container {
+    display: flex;
+    align-items: center;
+    width: min(100%, calc(1200px - 2rem));
+    max-width: 1157px;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  // ── Brand ──────────────────────────────────────────
+  .navbar-brand {
+    @include heading-font;
+    color: $primary;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+    padding: 0;
+    margin-right: $gr-2;
+
+    &:hover {
+      opacity: 0.82;
+      color: $secondary;
+    }
+
+    img {
+      height: 42px;
+      width: auto;
+      transition: height 0.35s ease;
+      display: block;
+      filter: drop-shadow(0 2px 4px rgba(24, 52, 73, 0.06));
+    }
+  }
+
+  // ── Toggler — Bootstrap controls visibility ─────────
+  .navbar-toggler {
+    @include heading-font;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.55rem 1rem;
+    color: $white;
+    background-color: $navy;
+    border: none;
+    border-radius: 999px;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+    cursor: pointer;
+    margin-left: auto;
+
+    &:hover {
+      background-color: $aqua-deep;
+      transform: translateY(-1px);
+    }
+
+    &:focus {
+      outline: 2px solid $secondary;
+      outline-offset: 2px;
+      box-shadow: none;
+    }
+
+    i { font-size: 1rem; }
+  }
+
+  // ── Nav links ──────────────────────────────────────
+  .navbar-collapse {
+    flex-grow: 1;
+  }
+
+  .navbar-nav {
+    @include heading-font;
+    align-items: center;
+    margin-left: auto;
+
+    .nav-item {
+      position: relative;
+
+      .nav-link {
+        font-size: 1.1rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: $navy;
+        padding: 0.75rem 0.9rem;
+        border-radius: 999px;
+        text-decoration: none;
+        transition: color 0.2s ease, background-color 0.2s ease;
+        white-space: nowrap;
+        position: relative;
+
+        &::after {
+          content: '';
+          position: absolute;
+          bottom: 0.35rem;
+          left: 0.9rem;
+          right: 0.9rem;
+          height: 2px;
+          background-color: $secondary;
+          transform: scaleX(0);
+          transform-origin: left center;
+          transition: transform 0.25s ease;
+        }
+
+        &:hover,
+        &.active {
+          color: $aqua-deep;
+          background-color: rgba($secondary, 0.08);
+
+          &::after {
+            transform: scaleX(1);
+          }
+        }
+      }
+    }
+  }
+
+  &.navbar-light-page {
+    .navbar-nav {
+      .nav-item {
+        .nav-link {
+          color: $navy;
+
+          &::after {
+            background-color: $navy;
+          }
+
+          &:hover,
+          &.active {
+            color: $navy;
+            background-color: rgba($aqua, 0.08);
+          }
+        }
+      }
+    }
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 1rem;
+    padding: 0.8rem 1.4rem !important;
+    background: $aqua;
+    color: $navy !important;
+    border-radius: 999px;
+    box-shadow: 0 12px 24px rgba($aqua, 0.25);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    font-size: 0.85rem;
+
+    &:hover {
+      background: $aqua-deep;
+      color: $white !important;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  // ── Desktop ≥1200px ─────────────────────────────────
+  @media (min-width: $bp-lg) {
+    .navbar-brand img {
+      height: 65px;
+    }
+
+    .navbar-nav {
+      flex-direction: row;
+      gap: 0;
+
+      // Seven items since the section 12 menu; tighter spacing so the
+      // "Get Pre-Approved" button stays on screen down to 1200px
+      .nav-item .nav-link {
+        font-size: 0.92rem;
+        letter-spacing: 0.01em;
+        padding: 0.75rem 0.55rem;
+
+        &::after {
+          left: 0.55rem;
+          right: 0.55rem;
+        }
+      }
+    }
+
+    .nav-cta {
+      margin-left: 0.75rem;
+    }
+
+    .navbar-toggler {
+      display: none !important;
+    }
+
+    .navbar-collapse {
+      display: flex !important;
+      flex-basis: auto;
+    }
+  }
+
+  // ── Mobile and tablet below desktop breakpoint ─────
+  @media (max-width: 1199px) {
+    height: auto;
+    padding: $gap-sm $gr-1;
+    flex-wrap: wrap;
+
+    &.navbar-shrink {
+      height: auto;
+    }
+
+    .navbar-brand img {
+      height: 46px;
+    }
+
+    .navbar-collapse {
+      width: 100%;
+      background: $white;
+      opacity: 1;
+      border-top: none;
+      margin-top: $gap-sm;
+      padding: $gap-sm 0 $gap-md;
+      box-shadow: 0 12px 28px rgba(24, 52, 73, 0.18);
+      border-radius: 0.75rem;
+
+      // Bootstrap's navbar-expand-lg forces the menu open from 992px;
+      // keep it collapsed until the toggler opens it, up to 1199px.
+      &:not(.show) {
+        display: none !important;
+      }
+
+      &.show {
+        display: block !important;
+      }
+    }
+
+    > .container {
+      flex-wrap: wrap !important;
+    }
+
+    .navbar-nav {
+      flex-direction: column;
+      align-items: stretch;
+      width: 100%;
+
+      .nav-item {
+        .nav-link {
+          font-size: 0.96rem;
+          padding: 0.8rem $gr-1;
+          border-radius: 0;
+          color: $navy;
+
+          &::after {
+            display: none;
+          }
+
+          &:hover,
+          &.active {
+            background-color: rgba($secondary, 0.08);
+            color: $aqua-deep;
+            padding-left: $gr-2;
+          }
+        }
+      }
+    }
+
+    .nav-cta {
+      width: 100%;
+      margin-left: 0;
+      margin-top: 0.5rem;
+      padding: 0.85rem 1rem !important;
+    }
+  }
+}
+
+// ── Contact strip ──────────────────────────────────────
+.contact-strip {
+  background-color: $paper;
+  border-bottom: 1px solid $gray-200;
+  font-size: 0.8rem;
+
+  &__content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: $gr-2;
+  }
+
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+    gap: $gap-sm;
+  }
+
+  &__phone,
+  &__login {
+    @include body-font;
+    display: flex;
+    align-items: center;
+    color: $gray-800;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s ease;
+
+    &:hover { color: $primary; }
+  }
+
+  &__icon { margin-right: 5px; }
+
+  @include respond-to(mobile) {
+    font-size: 0.75rem;
+
+    &__content {
+      height: auto;
+      padding: 0.35rem 0;
+      flex-direction: column;
+      gap: 0.25rem;
+      text-align: center;
+    }
+  }
+}
+
+// ── Site header wrapper ────────────────────────────────
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+// ── Resources dropdown ─────────────────────────────────
+#mainNav .nav-dropdown {
+  .nav-dropdown__chevron {
+    font-size: 0.7em;
+    margin-left: 0.25em;
+    vertical-align: 0.1em;
+    transition: transform 0.2s ease;
+  }
+
+  &.show .nav-dropdown__chevron {
+    transform: rotate(180deg);
+  }
+
+  .dropdown-menu {
+    border: 1px solid rgba($navy, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 12px 28px rgba($navy, 0.14);
+    padding: 0.5rem 0;
+    min-width: 13rem;
+  }
+
+  .dropdown-item {
+    color: $navy;
+    font-size: 0.95rem;
+    padding: 0.6rem 1.25rem;
+
+    &:hover,
+    &:focus {
+      background: $soft-aqua;
+      color: $aqua-deep;
+    }
+  }
+
+  // Desktop: open on hover as well as click
+  @media (min-width: $bp-lg) {
+    &:hover > .dropdown-menu {
+      display: block;
+      margin-top: 0;
+    }
+  }
+
+  // Mobile/tablet menu: show the sub-items inline, indented
+  @media (max-width: 1199px) {
+    .dropdown-menu {
+      position: static;
+      float: none;
+      border: 0;
+      box-shadow: none;
+      padding: 0;
+      background: transparent;
+    }
+
+    .dropdown-item {
+      padding: 0.7rem 2.5rem;
+    }
+  }
+}

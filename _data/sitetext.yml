@@ -1,0 +1,275 @@
+header:
+  eyebrow: "BUILDING WEALTH. CREATING LEGACIES."
+  title: "Your dream home starts with"
+  title_accent: "the right home loan."
+  text: "One application. Multiple banks. Expert negotiation. At no cost to you."
+  image: "/assets/img/hero/hero-family.jpg?v=20261211c"
+  image_mobile: "/assets/img/hero/hero-family-mobile.jpg?v=20261211c"
+  image_alt: "A laughing family with two children among moving boxes in their new home"
+  highlights:
+    - title: "20+ YEARS BANKING EXPERIENCE"
+    - title: "MULTIPLE BANKS"
+    - title: "100% FREE"
+
+# "How can we help you?" - two journeys under the hero
+audience:
+  title: "How can we help you?"
+  cards:
+    - key: buyer
+      icon: "fas fa-home"
+      image: "/assets/img/people/homebuyers-couple.jpg"
+      image_alt: "A smiling couple outside their new home"
+      eyebrow: "For homebuyers"
+      title: "I'm buying a home"
+      text: "Whether it's your first home or your next one, find out what you qualify for and let us negotiate with the banks for you."
+      button: "Start my application"
+    - key: practitioner
+      icon: "fas fa-handshake"
+      image: "/assets/img/people/practitioner-keys-couple.jpg"
+      image_alt: "A property practitioner handing house keys to a smiling older couple"
+      eyebrow: "For property practitioners"
+      title: "I'm a property practitioner"
+      text: "Qualify your buyers, reduce financing delays and close more sales."
+      button: "Become a partner"
+
+holding_page:
+  construction:
+    title: "Our new website is coming soon"
+    text: "Legacy Bonds is getting everything ready. Your home loan, done right."
+    contact_text: "In the meantime, you can still start your free home loan pre-approval with Keanon."
+    show_contact: true
+  unavailable:
+    label: "Offline..."
+    title: "Site temporarily unavailable"
+    text: "This website is currently offline."
+    contact_text: ""
+
+services:
+  title: "How the home loan process works"
+  text: "From your first conversation to the day you get the keys, we're with you at every step, answering questions, explaining your options and keeping you informed."
+  section: services
+  steps:
+    - title: "Free pre-approval"
+      copy: "Send us your documents on WhatsApp or email. We assess your affordability and credit profile so you know what you can comfortably afford before you make an offer."
+    - title: "Application"
+      copy: "Once you've found a property, we prepare one complete application and gather the supporting documents the banks need."
+    - title: "Submission to multiple banks"
+      copy: "We submit your application to multiple banks, negotiate on your behalf and help you compare the offers that come back."
+    - title: "Approval to keys"
+      copy: "We stay involved through to registration, keeping the process moving until your loan is in place and the keys are in your hand."
+
+documents:
+  title: "What we need to get started"
+  text: "Choose the option that fits you, then email or WhatsApp us the documents below. Don't have everything yet? Send what you have and we'll guide you on the rest."
+  section: documents
+  groups:
+    - id: salary
+      title: "Salary Earner"
+      icon: "fas fa-briefcase"
+      items:
+        - "Copy of ID (both sides)"
+        - "Proof of residential address (not older than 3 months)"
+        - "Latest 3 months payslips"
+        - "Latest 3 months bank statements (account where your salary is deposited)"
+        - "Marital status"
+        - "Number of years with your current employer"
+        - "Contact phone number"
+        - "Email address"
+        - "OTP / Offer to Purchase (if a property has already been identified)"
+    - id: joint
+      title: "Joint Applicants"
+      icon: "fas fa-user-friends"
+      items:
+        - "Copy of ID (both applicants)"
+        - "Proof of residential address (all applicants, not older than 3 months)"
+        - "Marriage certificate (if married) and antenuptial contract (if married out of community of property)"
+        - "Latest 3 months payslips (all applicants)"
+        - "Latest 3 months bank statements (all applicants)"
+        - "Number of years with your current employer (all applicants)"
+        - "Divorce decree / settlement (if either applicant was previously married)"
+        - "Contact phone number"
+        - "Email address"
+        - "OTP / Offer to Purchase (if a property has already been identified)"
+    - id: self-employed
+      title: "Self-Employed"
+      icon: "fas fa-store"
+      items:
+        - "Copy of ID (both sides)"
+        - "Proof of residential address (not older than 3 months)"
+        - "Latest 6 months business bank statements"
+        - "Latest 3 months personal bank statements"
+        - "Latest 2 years financials (income statement and balance sheet, signed by your accountant)"
+        - "Latest 2 years ITR / tax returns"
+        - "CIPC company registration documents (if applicable)"
+        - "Management accounts (not older than 2 months)"
+        - "Accountant's letter (confirming income and business viability)"
+        - "Contact phone number"
+        - "Email address"
+        - "OTP / Offer to Purchase (if a property has already been identified)"
+    - id: commission
+      title: "Commission Earner"
+      icon: "fas fa-chart-line"
+      items:
+        - "Copy of ID (both sides)"
+        - "Proof of residential address (not older than 3 months)"
+        - "Latest 6 months commission statements / payslips"
+        - "Latest 6 months bank statements"
+        - "Number of years with your current employer"
+        - "Contact phone number"
+        - "Email address"
+        - "OTP / Offer to Purchase (if a property has already been identified)"
+
+calculators:
+  title: "Home Loan Calculators"
+  text: "Get a quick estimate before you start. Check what you can afford and what the once-off buying costs might be."
+  section: calculators
+  list:
+    - title: "Affordability Calculator"
+      desc: "Work out roughly how much you could borrow based on your income and monthly expenses."
+      icon: fas fa-calculator
+      link:
+        url: /affordability-calculator/
+        text: "Estimate affordability"
+    - title: "Transfer Cost Calculator"
+      desc: "Get a rough idea of the transfer and bond registration costs that come with buying property in South Africa."
+      icon: fas fa-file-invoice-dollar
+      link:
+        url: /transfer-cost-calculator/
+        text: "Estimate transfer costs"
+    - title: "Bond Repayment Calculator"
+      desc: "See what your monthly bond payment could look like and how different loan amounts affect it."
+      icon: fas fa-home
+      link:
+        url: /bond-calculator/
+        text: "Estimate repayments"
+
+about:
+  image: "/assets/img/people/family-generations-home.jpg"
+  image_alt: "Three generations of a family smiling together outside their home"
+  title: "About Us"
+  heading: "Your home loan, done right."
+  intro:
+    - "Buying a home is likely one of the biggest financial decisions you'll ever make. You deserve more than a quick application and a hopeful wait. You deserve an expert in your corner."
+    - "With over 20 years of experience in the banking industry, our team specialises in debt, secured finance, credit risk and credit health. We know how banks assess applications, what they look for, and where the best deals are hiding. We use that insight to work for you, not the bank."
+  blocks:
+    - title: "We do more than secure a home loan."
+      text: "Our goal is to get you the best possible deal available, one that fits your needs, your budget and your long-term financial goals. We compare offers from multiple banks, negotiate on your behalf, and help you strengthen your credit profile along the way."
+    - title: "Real people. Real guidance."
+      text: "You won't be left to navigate forms, jargon or bank queues alone. From your first conversation to the day you get the keys, we're with you at every step, answering questions, explaining your options and keeping you informed."
+  why_title: "Why choose our bond origination service?"
+  why:
+    - "Over 20 years of banking and credit expertise"
+    - "Access to multiple banks with one application"
+    - "Personalised advice based on your financial situation"
+    - "Support to improve your credit health and approval chances"
+    - "Honest, human service from start to finish"
+  cta_title: "Ready to find the right deal?"
+  cta_text: "Let's talk about your home loan. Get in touch today and take the first step toward your new home with confidence."
+
+clients:
+  title: "One Application. Multiple Banks."
+  text: "We submit your application to the leading South African banks, helping you compare offers and choose the option that fits best."
+  section: clients
+  list:
+    - title: "ABSA"
+      url: https://www.absa.co.za
+      logo: assets/img/clients/absa-bw.png
+    - title: "FNB"
+      url: https://www.fnb.co.za/
+      logo: assets/img/clients/fnb-n.png
+    - title: "Housing Investment Partners"
+      url: https://www.hiphousing.co.za/
+      logo: assets/img/clients/hip.jpg
+    - title: "Investec"
+      url: https://www.investec.co.za/
+      logo: assets/img/clients/investec.png
+    - title: "Nedbank"
+      url: https://www.nedbank.co.za
+      logo: assets/img/clients/nedbank-bw.png
+    - title: "Rand Merchant Bank"
+      url: https://www.rmb.co.za
+      logo: assets/img/clients/rmb-img-n.png
+    - title: "Standard Bank"
+      url: https://www.standardbank.co.za/
+      logo: assets/img/clients/SBSA-bw.png
+    - title: "Sentinel Homes"
+      url: https://www.sentinelhomes.co.za/
+      logo: assets/img/clients/sentinal-homes.png
+
+faq:
+  title: "Home Loan Questions"
+  text: "Straight answers to the things people usually want to know before applying for a bond."
+  section: home-loan-faq
+  list:
+    - question: "What does a free pre-approval involve?"
+      answer: "Send us your documents on WhatsApp or email and we'll assess your income, expenses and credit profile. You'll get a clear idea of what you may be able to borrow before you make an offer on a property. There is no charge for this."
+    - question: "What documents are needed for a bond application?"
+      answer: "It depends on how you earn your income. See the [What we need to get started](#documents) section above for checklists for salary earners, joint applicants, self-employed applicants and commission earners."
+    - question: "Can you help first-time home buyers?"
+      answer: "Yes. Buying your first home is where a bond originator helps most. We explain the process, check what you can afford, tell you which documents you need and submit one application to multiple banks, so you can make an offer with confidence."
+    - question: "Do you charge for your service?"
+      answer: "No. Our bond origination service is free to you. We're paid by the bank once your home loan is registered."
+    - question: "How long does bond approval take?"
+      answer: "Timelines vary, but applications move quickly once documents are complete. Delays usually happen when the bank needs more information or when the property details are still being finalised."
+    - question: "Can self-employed applicants qualify for a home loan?"
+      answer: "Yes. Banks need more supporting documents, such as financial statements, tax returns and an accountant's letter, so the application can be assessed properly. We'll help you put a strong file together."
+    - question: "Can you help if my credit record isn't perfect?"
+      answer: "Yes. Our team specialises in credit risk and credit health. We'll explain what the banks will see and help you strengthen your credit profile to improve your chances of approval."
+    - question: "Is Legacy Bonds a lender?"
+      answer: "No. Legacy Bonds is a bond originator. We prepare and submit your application to multiple banks, negotiate on your behalf and guide you through the process. The bank is the lender."
+
+contact:
+  title: "Speak to an Expert"
+  text: "Talk to Keanon about your home loan, affordability or your next step. Get in touch today and take the first step toward your new home with confidence."
+  section: contact
+  office_hours:
+    title: "Office Hours"
+    lines:
+      - "OPEN : 9 AM - 5 PM, MON to FRI"
+      - "CLOSED : Sat, Sun & Public Holidays"
+
+# Property Practitioners partner page (/property-practitioners/)
+practitioners:
+  eyebrow: "The Legacy Bonds Partner Network"
+  title: "Your buyers. Our expertise. More successful sales."
+  text: "Partner with a dedicated bond originator who understands qualified buyers, clear communication and keeping property transactions moving."
+  image: "/assets/img/people/practitioner-keys-couple.jpg"
+  image_alt: "A property practitioner handing house keys to a smiling older couple"
+  benefits_title: "Why property practitioners partner with us"
+  benefits:
+    - icon: "fas fa-user-check"
+      title: "Qualified buyers"
+      text: "We pre-qualify your buyers early, so you know who can afford the property before you spend time on a deal."
+    - icon: "fas fa-stopwatch"
+      title: "Fewer delays"
+      text: "One complete application, prepared properly the first time, keeps finance from holding up your sale."
+    - icon: "fas fa-comments"
+      title: "Regular updates"
+      text: "With your buyer's consent, we keep you informed on WhatsApp as the application moves through the banks."
+    - icon: "fas fa-headset"
+      title: "Dedicated support"
+      text: "Direct access to Keanon, not a call centre. One person who knows your buyer and your deal."
+    - icon: "fas fa-university"
+      title: "Multiple banks"
+      text: "We submit to multiple banks and negotiate on your buyer's behalf, which improves the chance of approval."
+    - icon: "fas fa-chart-line"
+      title: "Stronger sales pipeline"
+      text: "Buyers who know what they can afford make firmer offers, so more of your deals reach registration."
+  steps_title: "How referring a buyer works"
+  steps:
+    - title: "Refer your buyer"
+      text: "Send us your buyer's name and number on WhatsApp or email. It takes a minute."
+    - title: "We pre-qualify them"
+      text: "We contact your buyer, assess affordability and tell them exactly which documents we need."
+    - title: "We go to multiple banks"
+      text: "One application goes to multiple banks, and we negotiate the best offer for your buyer."
+    - title: "You stay in the loop"
+      text: "With your buyer's consent, we update you through to approval and registration."
+  resources_title: "Support for your listings"
+  resources:
+    - "Document checklists for every type of buyer"
+    - "Affordability, transfer cost and repayment calculators"
+    - "Free pre-approval for buyers at no cost to them or to you"
+    - "Direct WhatsApp line to your bond originator"
+  refer_title: "Have a buyer who needs finance?"
+  refer_text: "Refer your client and let us take care of the home loan process."

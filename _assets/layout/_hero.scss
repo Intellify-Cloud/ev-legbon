@@ -1,0 +1,297 @@
+// ======================================================
+// layout/_hero.scss
+// Full-bleed cover hero: photo fills the section, text sits
+// on a soft white fade on the left (over the bright window).
+// ======================================================
+
+$cyan-text: $aqua-deep; // readable aqua on white
+
+header.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  // Never shorter than the photo at full width (1600x660 = 41.25vw),
+  // so the photo is never cropped at the sides.
+  min-height: max(660px, 40vw); // matches hero-family.jpg (1600 x 640)
+  padding: 120px 0 70px;
+  background: $white;
+  color: $brand-grey;
+
+  .hero__media {
+    position: absolute;
+    inset: 0;
+    background-color: $white;
+
+    // The photo itself: full width, anchored to the bottom, exact image ratio.
+    // Spare hero height becomes white above it; its top edge fades into that white.
+    &::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      aspect-ratio: 1600 / 640;
+      background-image: var(--hero-image);
+      background-size: cover;
+      background-position: center;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    }
+
+    // White fade over the bright window side, clear over the people
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg,
+          rgba(255, 255, 255, 0.95) 0%,
+          rgba(255, 255, 255, 0.8) 28%,
+          rgba(255, 255, 255, 0.35) 42%,
+          rgba(255, 255, 255, 0) 56%);
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: $container-width;
+  }
+
+  .hero-text-container {
+    max-width: 540px;
+  }
+
+  // ── Text ──────────────────────────────────────────
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.45rem 1rem;
+    margin-bottom: 1.3rem;
+    border-radius: 999px;
+    background: rgba($white, 0.85);
+    box-shadow: 0 4px 14px rgba(24, 52, 73, 0.08);
+    color: $aqua-deep;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+
+    &__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: $secondary;
+      box-shadow: 0 0 0 4px rgba($secondary, 0.2);
+    }
+  }
+
+  .hero-title {
+    @include heading-font;
+    font-size: clamp(2.4rem, 3.8vw, 3.5rem); // sized for Montserrat
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: $navy;
+    margin-bottom: 1.2rem;
+    text-transform: none;
+
+    &__accent {
+      display: inline; // flows on from the title: "...starts with the right home loan."
+      color: $aqua-strong; // large text: passes 3:1 (brand aqua does not)
+    }
+  }
+
+  .hero-subheading {
+    @include body-font;
+    font-size: 1.18rem;
+    line-height: 1.65;
+    color: $charcoal;
+    margin-bottom: 1.9rem;
+  }
+
+  // ── Buttons ───────────────────────────────────────
+  .hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.9rem;
+
+    .btn {
+      white-space: nowrap;
+    }
+
+    @media (min-width: 992px) {
+      width: max-content;   // keep both buttons on one row
+      flex-wrap: nowrap;
+    }
+  }
+
+  .hero-btn-call {
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 0.95rem 1.4rem;
+    color: $brand-grey;
+    background: $white;
+    border: 2px solid rgba($brand-grey, 0.18);
+
+    i {
+      color: $secondary;
+      margin-right: 0.35rem;
+    }
+
+    &:hover {
+      color: $brand-grey;
+      border-color: $secondary;
+    }
+  }
+
+  // ── Trust list ────────────────────────────────────
+  .hero-trust {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: $brand-grey;
+    }
+
+    i {
+      color: $secondary;
+      font-size: 1.05rem;
+    }
+  }
+
+  // ── Floating contact card ─────────────────────────
+  .hero-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.8rem 1.1rem 0.8rem 0.8rem;
+    background: $white;
+    border-radius: 16px;
+    box-shadow: 0 16px 36px rgba(24, 52, 73, 0.2);
+    color: $brand-grey;
+    text-decoration: none;
+    line-height: 1.2;
+    transition: transform 0.2s ease;
+
+    &:hover {
+      color: $brand-grey;
+      text-decoration: none;
+      transform: translateY(-3px);
+    }
+
+    strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: $navy;
+    }
+
+    small {
+      display: block;
+      font-size: 0.8rem;
+      color: $slate;
+    }
+
+    &__avatar {
+      position: relative;
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      overflow: hidden;
+      border-radius: 50%;
+      background: $navy;
+      color: $white;
+      font-size: 0.95rem;
+      font-weight: 700;
+
+      img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+    }
+
+    &--contact {
+      position: absolute;
+      right: 0;
+      bottom: -3rem;
+    }
+  }
+
+  // ── Tablet / mobile: photo on top, text below ─────
+  @media (max-width: 991px) {
+    display: block;
+    min-height: 0;
+    padding: 0 0 56px;
+
+    .hero__media {
+      position: relative;
+      inset: auto;
+      height: min(62vw, 420px);
+      margin-top: 72px; // clear the fixed menu bar
+      &::before {
+        inset: 0;
+        aspect-ratio: auto;
+        background-image: var(--hero-image-mobile);
+        background-position: center 30%;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      &::after {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0) 60%, rgba(255, 255, 255, 1) 100%);
+      }
+    }
+
+    .container {
+      margin-top: -1.5rem;
+    }
+
+    .hero-text-container {
+      max-width: none;
+    }
+
+    .hero-title {
+      font-size: clamp(2.3rem, 9vw, 3.2rem);
+    }
+
+    .hero-subheading {
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons .btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .hero-card--contact {
+      display: none;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .hero-eyebrow {
+      font-size: 0.72rem;
+    }
+  }
+}

@@ -1,0 +1,21 @@
+# Main menu (client audit, section 12). "Contact" and the
+# "Get Pre-Approved" button are added in _includes/nav.html.
+nav:
+  - title: "Homebuyers"
+    section: services
+
+  - title: "Property Practitioners"
+    url: "/property-practitioners/"
+
+  - title: "Calculators"
+    section: calculators
+
+  - title: "Resources"
+    children:
+      - title: "Document Checklists"
+        section: documents
+      - title: "FAQs"
+        section: home-loan-faq
+
+  - title: "About Us"
+    section: about

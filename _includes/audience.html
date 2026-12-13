@@ -1,0 +1,27 @@
+<!-- audience.html : "How can we help you?" - homebuyer and property practitioner journeys -->
+{% assign audience = site.data.sitetext.audience %}
+<section class="page-section lb-audience" id="how-we-help" aria-labelledby="lb-audience-title">
+  <div class="container">
+    <h2 class="lb-audience__title" id="lb-audience-title">{{ audience.title }}</h2>
+    <div class="lb-audience__grid">
+      {%- for card in audience.cards -%}
+      <div class="lb-audience__card lb-audience__card--{{ card.key }}">
+        {%- if card.image -%}
+        <div class="lb-audience__media"><img src="{{ card.image | relative_url }}" alt="{{ card.image_alt }}" loading="lazy"></div>
+        {%- endif -%}
+        <span class="lb-audience__icon" aria-hidden="true"><i class="{{ card.icon }}"></i></span>
+        <p class="lb-audience__eyebrow">{{ card.eyebrow }}</p>
+        <h3>{{ card.title }}</h3>
+        <p class="lb-audience__text">{{ card.text }}</p>
+        {%- if card.key == "practitioner" -%}
+        <a class="btn lb-audience__btn" href="/property-practitioners/">
+        {%- else -%}
+        <a class="btn lb-audience__btn" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.preapproval_message }}" target="_blank" rel="noopener noreferrer">
+        {%- endif -%}
+          {{ card.button }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>

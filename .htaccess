@@ -1,0 +1,5 @@
+# Legacy Bonds - Apache settings (xneelo)
+ErrorDocument 404 /404.html
+
+# Serve /about as /about/ etc.
+DirectorySlash On

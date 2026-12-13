@@ -1,0 +1,803 @@
+// ======================================================
+// layout/_legacy.scss
+// Legacy Bonds: about, profile card, documents checklist, CTAs
+// ======================================================
+
+$whatsapp-green: $whatsapp;
+
+.lb-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: $aqua-deep; // small text: deep aqua for contrast
+  margin-bottom: 0.5rem;
+}
+
+// Large WhatsApp pre-approval button
+.btn-preapproval {
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.95rem 1.8rem;
+
+  i {
+    font-size: 1.35em;
+    margin-right: 0.4rem;
+    vertical-align: -0.12em;
+  }
+}
+
+// Shared checklist
+.lb-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.55rem 0;
+    color: $font-color-2;
+    line-height: 1.5;
+  }
+
+  i {
+    flex: 0 0 auto;
+    margin-top: 0.3rem;
+    color: $secondary;
+  }
+
+  a {
+    color: $primary;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  // Two columns, filled top-to-bottom (left side first). Each column flows
+  // on its own, so a wrapped item never leaves a gap in the other column.
+  &--split {
+    @media (min-width: $bp-md) {
+      columns: 2;
+      column-gap: 2.5rem;
+
+      li {
+        break-inside: avoid;
+      }
+    }
+  }
+
+  &--cols {
+    @media (min-width: $bp-md) {
+      columns: 2;
+      column-gap: 2.5rem;
+
+      li {
+        break-inside: avoid;
+      }
+    }
+  }
+}
+
+// ---------- About Us (standalone, navy) ----------
+// Higher specificity than the global `.page-section { background: $paper !important }`
+section.page-section.lb-about-intro {
+  // Navy feature band (design system: credibility), subtle aqua glow
+  background:
+    radial-gradient(circle at 85% 15%, rgba($aqua, 0.16), transparent 45%),
+    radial-gradient(circle at 10% 90%, rgba($champagne, 0.08), transparent 40%),
+    $navy !important;
+  color: $white;
+  padding: 5.5rem 0;
+  position: relative;
+  overflow: hidden;
+
+  // Faint roof line echoing the logo
+  &::before {
+    content: "";
+    position: absolute;
+    right: -10rem;
+    top: 3rem;
+    width: 30rem;
+    height: 30rem;
+    border-top: 24px solid rgba($aqua, 0.1);
+    border-left: 24px solid rgba($aqua, 0.1);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
+
+  .lb-about-intro__inner {
+    position: relative;
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .lb-eyebrow {
+    color: $champagne; // champagne accent on navy (7:1)
+  }
+
+  .lb-about-intro__heading {
+    color: $white;
+    font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.75rem;
+  }
+
+  .lb-about-intro__text {
+    color: $white;
+    font-size: 1.2rem;
+    line-height: 1.75;
+    margin-bottom: 1.25rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    padding: 4rem 0;
+    .lb-about-intro__text {
+      font-size: 1.05rem;
+    }
+  }
+}
+
+// ---------- About ----------
+.lb-about {
+  &__intro {
+    text-align: center;
+    font-size: 1.15rem;
+    color: $font-color-2;
+    margin-bottom: 2.5rem;
+  }
+
+  &__grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: 1fr;
+    margin-bottom: 3rem;
+
+    @media (min-width: $bp-md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  &__card {
+    background: $white;
+    border-radius: $border-radius;
+    box-shadow: $shadow-sm;
+    padding: 2rem;
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: $primary;
+      margin-bottom: 0.9rem;
+    }
+
+    p {
+      color: $font-color-2;
+      margin: 0;
+    }
+
+    // First card heading in light blue
+    &:first-child:not(&--why) h3 {
+      color: $aqua-strong;
+    }
+
+    // Middle card: soft aqua, so the row reads white / soft aqua / navy
+    &:nth-child(2):not(&--why) {
+      background: linear-gradient(160deg, $soft-aqua 0%, darken($soft-aqua, 5%) 100%);
+      border: 1px solid rgba($aqua, 0.25);
+    }
+
+    &--why {
+      background: $primary;
+
+      h3 {
+        color: $champagne;
+      }
+
+      // Even spacing between items: a clear gap between points,
+      // tighter lines within a wrapped point
+      .lb-checklist li {
+        color: rgba($white, 0.9);
+        padding: 0.45rem 0;
+        line-height: 1.45;
+      }
+
+      .lb-checklist i {
+        margin-top: 0.25rem;
+      }
+    }
+  }
+}
+
+// ---------- Profile card ----------
+.lb-profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.75rem;
+  background: $white;
+  border-radius: $border-radius;
+  box-shadow: $shadow-md;
+  padding: 2rem;
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  text-align: center;
+
+  @media (min-width: $bp-md) {
+    flex-direction: row;
+    text-align: left;
+  }
+
+  &__photo {
+    flex: 0 0 auto;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid $secondary;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__initials {
+    display: none;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    justify-content: center;
+    background: $primary;
+    color: $white;
+    font-size: 3rem;
+    font-weight: 700;
+  }
+
+  &__name {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: $primary;
+    margin-bottom: 0.15rem;
+  }
+
+  &__role {
+    color: $slate;
+    margin-bottom: 1rem;
+  }
+
+  &__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+      padding: 0.2rem 0;
+    }
+
+    a {
+      color: $primary;
+      font-weight: 500;
+      word-break: break-word;
+
+      i {
+        width: 1.4rem;
+        color: $secondary;
+      }
+    }
+  }
+}
+
+// ---------- CTA band ----------
+.lb-cta-band {
+  text-align: center;
+  background: linear-gradient(135deg, $primary 0%, darken($primary, 8%) 100%);
+  color: $white;
+  border-radius: $border-radius;
+  padding: 3rem 1.5rem;
+
+  h3 {
+    color: $white;
+    font-weight: 700;
+    font-size: 1.8rem;
+  }
+
+  p {
+    color: rgba($white, 0.85);
+    max-width: 620px;
+    margin: 0 auto 1.75rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+.lb-whatsapp-big {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: $whatsapp-green;
+  color: $white;
+  font-size: 3rem;
+  box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+  transition: transform 0.2s ease;
+
+  &:hover,
+  &:focus {
+    color: $white;
+    transform: scale(1.06);
+    text-decoration: none;
+  }
+}
+
+// ---------- Documents checklist ----------
+.lb-docs {
+  &__lead {
+    max-width: 720px;
+    margin: 0 auto 2rem;
+  }
+
+  &__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  &__tab {
+    border: 2px solid $primary;
+    background: transparent;
+    color: $primary;
+    border-radius: 999px;
+    padding: 0.65rem 1.3rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover,
+    &.is-active {
+      background: $primary;
+      color: $white;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $secondary;
+      outline-offset: 2px;
+    }
+  }
+
+  &__panel {
+    background: $soft-aqua;
+    border-radius: $border-radius;
+    box-shadow: $shadow-sm;
+    padding: 2rem;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  &__panel-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: $primary;
+    margin-bottom: 1rem;
+
+    i {
+      color: $secondary;
+      margin-right: 0.4rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+  }
+}
+
+// Footer contact name
+.footer-contact-name {
+  color: rgba($white, 0.85);
+  margin-bottom: 1rem;
+}
+
+// ── Hero: secondary "I'm a Property Practitioner" button ──
+.hero .hero-btn-practitioner {
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.95rem 1.4rem;
+  background: rgba($white, 0.85);
+}
+
+// ── "How can we help you?" ─────────────────────────
+section.page-section.lb-audience {
+  background: $white !important;
+  padding: 4.5rem 0;
+}
+
+.lb-audience {
+  &__title {
+    text-align: center;
+    color: $navy;
+    margin-bottom: 2.5rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    @media (max-width: 767px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 2.5rem;
+    border-radius: 24px;
+    border: 1px solid rgba($navy, 0.08);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.6rem;
+    }
+
+    &:hover {
+      box-shadow: 0 12px 30px rgba($navy, 0.12);
+    }
+
+    &--buyer {
+      background: linear-gradient(160deg, $white 0%, $soft-aqua 100%);
+
+      h3 { color: $navy; }
+      .lb-audience__text { color: $charcoal; }
+      .lb-audience__eyebrow { color: $aqua-deep; }
+      .lb-audience__icon { background: $aqua; color: $white; }
+      .lb-audience__btn {
+        background: $aqua; color: $navy;
+        &:hover { background: $aqua-deep; color: $white; }
+      }
+    }
+
+    &--practitioner {
+      background:
+        radial-gradient(ellipse 70% 80% at 100% 0%, rgba($champagne, 0.22) 0%, rgba($champagne, 0) 70%),
+        linear-gradient(160deg, lighten($navy, 6%) 0%, $navy 100%);
+
+      h3 { color: $white; }
+      .lb-audience__text { color: rgba($white, 0.88); }
+      .lb-audience__eyebrow { color: $champagne; }
+      .lb-audience__icon { background: $champagne; color: $navy; }
+      .lb-audience__btn {
+        background: $white; color: $navy;
+        &:hover { background: $champagne; color: $navy; }
+      }
+    }
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    margin-bottom: 1.25rem;
+  }
+
+  &__eyebrow {
+    margin: 0 0 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 1.75rem;
+    flex-grow: 1;
+  }
+
+  &__btn {
+    border-radius: 999px;
+    padding: 0.8rem 1.6rem;
+    font-weight: 700;
+
+    i { margin-left: 0.4rem; transition: transform 0.2s ease; }
+    &:hover i { transform: translateX(3px); }
+  }
+}
+
+// ══ Property Practitioners page ═══════════════════
+// Fixed height (the calculator hero uses vh, which grows on tall screens)
+.calculator-hero.lb-pp-hero {
+  min-height: 0;
+
+  .calculator-hero__inner {
+    padding-top: 4.5rem;
+    padding-bottom: 4.5rem;
+  }
+}
+
+.lb-pp-hero__actions,
+.lb-pp-refer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+.lb-pp-btn-light {
+  background: $white;
+  color: $navy;
+  border: 0;
+
+  &:hover,
+  &:focus {
+    background: $champagne;
+    color: $navy;
+  }
+}
+
+.lb-pp {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 0 0;
+
+  h2 {
+    color: $navy;
+    text-align: center;
+    margin-bottom: 2.25rem;
+  }
+}
+
+.lb-pp-benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+
+  @media (max-width: 991px) { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 575px) { grid-template-columns: 1fr; }
+}
+
+.lb-pp-benefit {
+  background: $white;
+  border: 1px solid rgba($navy, 0.08);
+  border-radius: 16px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 16px rgba($navy, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 22px rgba($navy, 0.14);
+    border-color: rgba($aqua-deep, 0.45);
+  }
+
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: $soft-aqua;
+    color: $aqua-deep;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+  }
+
+  h3 { color: $navy; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  p { color: $charcoal; margin: 0; line-height: 1.65; }
+}
+
+.lb-pp-how__card {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  background: $white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba($navy, 0.08);
+
+  @media (max-width: 900px) { grid-template-columns: 1fr; }
+}
+
+.lb-pp-how__media {
+  position: relative;
+  min-height: 280px;
+
+  img {
+    object-position: 40% 40%; // practitioner, keys and couple
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.lb-pp-how__body {
+  padding: 2.5rem;
+
+  h2 { text-align: left; margin-bottom: 1.5rem; }
+}
+
+.lb-pp-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba($navy, 0.1);
+
+    &:last-child { border-bottom: 0; padding-bottom: 0; }
+  }
+
+  h3 { color: $navy; font-size: 1.15rem; margin: 0 0 0.3rem; }
+  p { color: $charcoal; margin: 0; line-height: 1.6; }
+
+  // same glass circle as the homepage process steps
+  &__num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, rgba($aqua, 0.22) 0%, rgba($aqua, 0.08) 100%);
+    border: 1px solid rgba($aqua, 0.35);
+    color: $aqua-deep;
+    @include heading-font;
+    font-weight: 700;
+    box-shadow: inset 0 1px 1px rgba($white, 0.9), 0 8px 24px rgba($aqua-strong, 0.14);
+  }
+}
+
+.lb-pp-resources__card {
+  background: $soft-aqua;
+  border-radius: 24px;
+  padding: 2.5rem;
+
+  h2 { margin-bottom: 1.5rem; }
+}
+
+.lb-pp-resources__links {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.lb-pp-refer {
+  padding-bottom: 5rem;
+}
+
+.lb-pp-refer__band {
+  text-align: center;
+  border-radius: 24px;
+  padding: 3.5rem 2rem;
+  color: $white;
+  background:
+    radial-gradient(ellipse 55% 80% at 88% 18%, rgba($champagne, 0.35) 0%, rgba($champagne, 0) 70%),
+    radial-gradient(ellipse 60% 90% at 8% 100%, rgba($aqua, 0.3) 0%, rgba($aqua, 0) 70%),
+    linear-gradient(120deg, $navy 0%, darken($aqua-deep, 8%) 60%, $aqua-deep 100%);
+
+  h2 { color: $white; margin-bottom: 0.75rem; }
+  p { color: rgba($white, 0.9); font-size: 1.1rem; }
+  .lb-pp-refer__actions { justify-content: center; }
+}
+
+.lb-pp-refer__note {
+  margin: 1.5rem 0 0;
+
+  a { color: $champagne; font-weight: 700; }
+  a:hover { color: $white; }
+}
+
+// ── Photos: About band and audience cards (Unsplash, see design/image-credits.md) ──
+section.page-section.lb-about-intro {
+  .lb-about-intro__layout--photo {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+
+    .lb-about-intro__inner {
+      text-align: left;
+      max-width: none;
+      margin: 0;
+    }
+
+    @media (max-width: 991px) {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+
+      .lb-about-intro__inner { text-align: center; }
+    }
+  }
+
+  .lb-about-intro__media {
+    position: relative;
+
+    img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 50% 30%;
+      border-radius: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.3);
+    }
+
+    // champagne frame offset behind the photo
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 18px -18px -18px 18px;
+      border: 2px solid rgba($champagne, 0.55);
+      border-radius: 24px;
+      pointer-events: none;
+    }
+
+    @media (max-width: 991px) {
+      max-width: 520px;
+      margin: 0 auto;
+
+      img { aspect-ratio: 4 / 3; }
+    }
+  }
+}
+
+.lb-audience__card {
+  overflow: hidden;
+}
+
+.lb-audience__media {
+  align-self: stretch;   // card uses align-items: flex-start
+  margin: -2.5rem -2.5rem 1.75rem;
+  height: 230px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 35%;
+  }
+}
+
+.lb-audience__card--buyer .lb-audience__media img {
+  object-position: 60% 30%; // keep both faces in frame
+}

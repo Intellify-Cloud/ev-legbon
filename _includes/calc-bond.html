@@ -1,0 +1,119 @@
+{%- comment -%}
+  Bond repayment calculator (replaces the ooba iframe).
+  Standard amortising-loan repayment. The rate and income ratio come from
+  the affordability settings in _data/calculator_pages.yml, so prime is set
+  in one place for every calculator.
+{%- endcomment -%}
+{% assign s = site.data.calculator_pages.affordability.settings %}
+<div class="lb-calc" id="bond-calc" data-ratio="{{ s.max_ratio }}">
+  <form class="lb-calc__form" novalidate onsubmit="return false;">
+    <h2 class="lb-calc__heading">Your details</h2>
+
+    <div class="lb-calc__field">
+      <label for="bc-price">Purchase price</label>
+      <div class="lb-calc__input lb-calc__input--rand">
+        <span aria-hidden="true">R</span>
+        <input id="bc-price" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+
+    <div class="lb-calc__field">
+      <label for="bc-dep">Deposit <span class="lb-calc__optional">(optional)</span></label>
+      <div class="lb-calc__input lb-calc__input--rand">
+        <span aria-hidden="true">R</span>
+        <input id="bc-dep" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+      </div>
+    </div>
+
+    <div class="lb-calc__row">
+      <div class="lb-calc__field">
+        <label for="bc-rate">Interest rate</label>
+        <div class="lb-calc__input lb-calc__input--pct">
+          <input id="bc-rate" type="text" inputmode="decimal" autocomplete="off" value="{{ s.rate }}">
+          <span aria-hidden="true">%</span>
+        </div>
+      </div>
+
+      <div class="lb-calc__field">
+        <label for="bc-term">Loan term</label>
+        <div class="lb-calc__input">
+          <select id="bc-term">
+            {% for t in s.terms %}
+            <option value="{{ t }}"{% if t == s.term %} selected{% endif %}>{{ t }} years</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="lb-calc__result" aria-live="polite">
+    <p class="lb-calc__result-label">Your monthly repayment</p>
+    <p class="lb-calc__result-value" data-out="repay">R 0</p>
+
+    <dl class="lb-calc__breakdown">
+      <div><dt>Loan amount</dt><dd data-out="loan">R 0</dd></div>
+      <div><dt>Total interest</dt><dd data-out="interest">R 0</dd></div>
+      <div><dt>Total you'll repay</dt><dd data-out="total">R 0</dd></div>
+      <div><dt>Gross monthly income needed</dt><dd data-out="income">R 0</dd></div>
+    </dl>
+
+    <p class="lb-calc__note" data-out="note">Add the price to see your repayment.</p>
+
+    <p class="lb-calc__disclaimer">This is only an estimate, not a final offer. The final amount depends on the bank, your credit record, your documents and the bank's own checks.</p>
+  </div>
+</div>
+
+<div class="lb-calc-cta">
+  <a class="btn btn-primary" target="_blank" rel="noopener noreferrer"
+     href="https://api.whatsapp.com/send?phone={{ site.contact.whatsapp }}&text={{ site.contact.whatsapp_message }}">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i> Get My Free Pre-Approval
+  </a>
+</div>
+
+<script>
+(function () {
+  var root = document.getElementById('bond-calc');
+  if (!root) return;
+  var ratio = parseFloat(root.getAttribute('data-ratio')) || 0.3;
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (k) { return root.querySelector('[data-out="' + k + '"]'); };
+
+  function num(e) {
+    var v = parseFloat(String(e.value).replace(/[^0-9.]/g, ''));
+    return isNaN(v) ? 0 : v;
+  }
+  function rand(n) {
+    return 'R ' + Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function group(e) {
+    var digits = String(e.value).replace(/[^0-9]/g, '');
+    e.value = digits ? Number(digits).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') : '';
+  }
+
+  function calc() {
+    var price = num($('bc-price')), dep = num($('bc-dep')), rate = num($('bc-rate'));
+    var n = parseInt($('bc-term').value, 10) * 12;
+    var loan = Math.max(0, price - dep);
+    var i = rate / 100 / 12;
+    var repay = loan ? (i > 0 ? loan * i / (1 - Math.pow(1 + i, -n)) : loan / n) : 0;
+    var total = repay * n;
+
+    el('repay').textContent = rand(repay);
+    el('loan').textContent = rand(loan);
+    el('interest').textContent = rand(total - loan);
+    el('total').textContent = rand(total);
+    el('income').textContent = rand(repay / ratio);
+    el('note').textContent = loan
+      ? 'Banks usually want your repayment to be no more than about ' + Math.round(ratio * 100) + '% of your gross income.'
+      : 'Add the price to see your repayment.';
+  }
+
+  ['bc-price', 'bc-dep'].forEach(function (id) {
+    $(id).addEventListener('input', function () { group(this); calc(); });
+  });
+  $('bc-rate').addEventListener('input', calc);
+  $('bc-term').addEventListener('change', calc);
+  calc();
+})();
+</script>

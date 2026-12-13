@@ -1,0 +1,47 @@
+<!-- Why choose us (follows the standalone About Us section) -->
+{% assign about = site.data.sitetext.about %}
+<section class="bg-light page-section py-5 lb-about" id="why-us">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <h2 class="section-heading lb-about__title">{{ about.why_title }}</h2>
+      </div>
+    </div>
+
+    <div class="lb-about__grid">
+      {% for block in about.blocks %}
+      <article class="lb-about__card">
+        <h3>{{ block.title }}</h3>
+        <p>{{ block.text }}</p>
+      </article>
+      {% endfor %}
+
+      <article class="lb-about__card lb-about__card--why">
+        <h3>{{ about.why_card_title | default: "What you get" }}</h3>
+        <ul class="lb-checklist">
+          {% for item in about.why %}
+          <li><i class="fas fa-check" aria-hidden="true"></i><span>{{ item }}</span></li>
+          {% endfor %}
+        </ul>
+      </article>
+    </div>
+
+    {% include profile-card.html %}
+
+    {% comment %} "Ready to find the right deal?" band hidden for now
+    <div class="lb-cta-band">
+      <h3>{{ about.cta_title }}</h3>
+      <p>{{ about.cta_text }}</p>
+      <div class="lb-cta-band__actions">
+        <a class="lb-whatsapp-big" href="https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.whatsapp_message }}" target="_blank" rel="noopener noreferrer" aria-label="Chat to us on WhatsApp">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+        </a>
+        <a class="btn btn-primary btn-xl" href="tel:{{ site.contact.phone_intl }}">
+          <i class="fas fa-phone" aria-hidden="true"></i> Speak to an Expert &ndash; {{ site.contact.phone }}
+        </a>
+      </div>
+    </div>
+    {% endcomment %}
+  </div>
+</section>
+<!-- End About -->

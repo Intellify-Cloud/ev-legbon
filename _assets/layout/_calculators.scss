@@ -1,0 +1,956 @@
+// Calculators Section
+.calculators {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 5rem 1rem;
+  background-color: $paper;
+//  min-height: 100vh; // Ensures it takes full viewport height
+
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center; // Center all child elements
+    justify-content: center;
+  }
+
+  // Grid layout
+  &-grid,
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    width: 100%;
+    justify-content: center;
+    background: transparent;
+    border-radius: 0;
+    padding: 0;
+    margin-top: 20px;
+  }
+
+  // Calculator card styling
+  &-card,
+  &__card {
+    border-radius: 45px;
+    padding: 2rem;
+    box-shadow: 0 5px 5px 5px rgba(0, 0, 0, .08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transition: transform .2s ease, box-shadow .2s ease;
+    height: 100%;
+    max-height: none; // let cards grow so buttons stay inside
+    color: #fff;
+    
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  // Friendly, bright palette cards (all navy text, all pass WCAG AA):
+  // 1 = brand Aqua, 2 = Soft Aqua, 3 = light Champagne
+  &-card,
+  &__card {
+    .calculator-title,
+    .calculators-title {
+      color: $navy;
+    }
+
+    .calculator-desc,
+    .calculators-desc,
+    .calculator-desc p,
+    .calculators-desc p {
+      color: $charcoal !important;
+    }
+
+    .calculator-icon i,
+    .calculators-icon i {
+      color: $navy;
+      background-color: rgba($white, 0.7);
+    }
+
+    .btn-primary {
+      background: $navy;
+      color: $white;
+      box-shadow: 0 8px 18px rgba($navy, 0.18);
+
+      &:hover,
+      &:focus {
+        background: $aqua-deep;
+        color: $white;
+      }
+    }
+  }
+
+  &-card:nth-child(1),
+  &__card:nth-child(1) {
+    background: linear-gradient(160deg, lighten($aqua, 12%) 0%, $aqua 100%);
+
+    .calculator-desc,
+    .calculators-desc,
+    .calculator-desc p,
+    .calculators-desc p {
+      color: $navy !important; // navy on aqua 5.4:1
+    }
+  }
+
+  &-card:nth-child(2),
+  &__card:nth-child(2) {
+    background: linear-gradient(160deg, $white 0%, darken($soft-aqua, 4%) 100%);
+
+    .calculator-icon i,
+    .calculators-icon i {
+      color: $white;
+      background-color: $aqua;
+    }
+  }
+
+  &-card:nth-child(3),
+  &__card:nth-child(3) {
+    background: linear-gradient(160deg, lighten($champagne, 20%) 0%, lighten($champagne, 8%) 100%);
+
+    .calculator-icon i,
+    .calculators-icon i {
+      color: $champagne-deep;
+    }
+  }
+
+  &-icon,
+  &__icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: #fff;
+    
+    i {
+      // fixed 1:1 square so every icon sits in a true circle
+      aspect-ratio: 1 / 1;
+      width: 96px;
+      height: 96px;
+      line-height: 96px;
+      padding: 0;
+      text-align: center;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.12);
+      display: inline-block;
+      color: #fff;
+    }
+  }
+  
+  &-title,
+  &__card-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+  
+  &-desc,
+  &__desc {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+  
+  &-footer,
+  &__card-footer {
+    margin-top: auto;
+    width: 100%;
+  }
+}
+
+// Ensure both naming conventions work
+.calculator-card {
+  @extend .calculators-card;
+}
+
+.calculator-icon {
+  @extend .calculators-icon;
+}
+
+.calculator-title {
+  @extend .calculators-title;
+}
+
+.calculator-desc {
+  @extend .calculators-desc;
+}
+
+.calculator-footer {
+  @extend .calculators-footer;
+}
+
+// Calculator detail pages
+// Full-bleed hero: breaks out of #pagecontainer to span the viewport,
+// and starts below the fixed nav so the navy nav links stay readable.
+.calculator-hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 36vh;
+  width: 100vw;
+  margin: 96px 0 0 calc(50% - 50vw); // clears the fixed nav
+  overflow: hidden;
+  color: #fff;
+  // Palette gradient: navy -> aqua-deep, lit by an aqua glow and a
+  // champagne (complementary accent) glow, as in the brand PDF.
+  background:
+    radial-gradient(ellipse 55% 80% at 88% 18%, rgba($champagne, 0.5) 0%, rgba($champagne, 0) 70%),
+    radial-gradient(ellipse 60% 90% at 8% 100%, rgba($aqua, 0.38) 0%, rgba($aqua, 0) 70%),
+    linear-gradient(120deg, $navy 0%, darken($aqua-deep, 8%) 60%, $aqua-deep 100%);
+
+  // Thin champagne roof line along the bottom edge
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: linear-gradient(90deg, $aqua 0%, $champagne 100%);
+    pointer-events: none;
+  }
+
+  &__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3.5rem 15px;
+  }
+
+  &__eyebrow {
+    margin-bottom: 0.75rem;
+    color: $champagne;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    max-width: 780px;
+    margin: 0;
+    color: #fff;
+    font-size: clamp(2rem, 4.5vw, 4.4rem);
+    font-weight: 800;
+    line-height: 1.04;
+  }
+
+  &__summary {
+    max-width: 680px;
+    margin: 1.2rem 0 0;
+    color: rgba(255, 255, 255, 0.94);
+    font-size: 1.15rem;
+    line-height: 1.65;
+  }
+
+  &__swash {
+    display: none !important; // removed for a cleaner gradient
+    position: absolute;
+    z-index: 1;
+    display: block;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    pointer-events: none;
+  }
+
+  &__swash--one {
+    top: 22%;
+    right: 12%;
+    width: 20rem;
+    height: 4rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.11);
+    transform: rotate(-18deg);
+    animation: calculator-swash-drift 14s ease-in-out infinite;
+  }
+
+  &__swash--two {
+    right: 24%;
+    bottom: 14%;
+    width: 15rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    transform: rotate(14deg);
+    animation: calculator-swash-drift 18s ease-in-out infinite reverse;
+  }
+
+  &__swash--three {
+    top: 19%;
+    left: 7%;
+    width: 8rem;
+    height: 8rem;
+    border-radius: 38% 62% 48% 52%;
+    background: rgba(255, 255, 255, 0.1);
+    transform: rotate(28deg);
+    animation: calculator-blob-breathe 16s ease-in-out infinite;
+  }
+}
+
+.calculator-guide,
+.calculator-faq {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.calculator-guide {
+  padding: 3.5rem 0 2.5rem;
+
+  // Intro card and highlights card line up with the calculator below:
+  // the highlights card is 45%, the same width as the navy results panel
+  &__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 45%;
+    gap: 2rem;
+    align-items: stretch;
+    margin-bottom: 2.5rem;
+
+    @media (max-width: 991px) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  &__card {
+    padding: 1.75rem 2rem;
+    background: $white;
+    border: 1px solid rgba($navy, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba($navy, 0.06);
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  h2 {
+    margin-bottom: 0.9rem;
+    color: $navy;
+    font-size: clamp(1.65rem, 3vw, 2.4rem);
+    font-weight: 800;
+  }
+
+  p {
+    color: $charcoal;
+    font-size: 1.04rem;
+    line-height: 1.75;
+  }
+
+  &__list {
+    margin: 0;
+    padding: 1.3rem;
+    list-style: none;
+    background: #f8fbfd;
+    border: 1px solid rgba(0, 189, 219, 0.14);
+    border-radius: 8px;
+  }
+
+  &__list li {
+    display: flex;
+    gap: 0.7rem;
+    align-items: flex-start;
+    color: $navy;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  &__list li + li {
+    margin-top: 0.95rem;
+  }
+
+  &__list i {
+    margin-top: 0.25rem;
+    color: $aqua-deep;
+  }
+}
+
+@keyframes calculator-swash-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 1.25rem -0.65rem;
+  }
+}
+
+@keyframes calculator-blob-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+
+  50% {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .calculator-hero__swash {
+    animation: none;
+  }
+}
+
+.calculator-frame {
+  overflow: hidden;
+  width: 100%;
+  border: 1px solid rgba(24, 52, 73, 0.1);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 18px 45px rgba(24, 52, 73, 0.1);
+
+  iframe {
+    display: block;
+  }
+}
+
+.calculator-faq {
+  padding: 3rem 0 5rem;
+  background-color: $paper;
+
+  &__header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+    position: relative;
+
+    &::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, $secondary, transparent);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+  }
+
+  &__eyebrow {
+    margin-bottom: 0.5rem;
+    color: $secondary;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    @include heading-font;
+  }
+
+  h2 {
+    margin: 0;
+    color: $primary;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+    @include heading-font;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1rem;
+
+    @media (max-width: 992px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (max-width: 576px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__item {
+    padding: 1.75rem 1.5rem;
+    background: $white;
+    border-radius: 10px;
+    border: 1px solid rgba($primary, 0.08);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    position: relative;
+    overflow: hidden;
+
+    // Hover: 1px lift, darker shadow, slightly darker thin aqua border
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba($navy, 0.16);
+      border-color: rgba($aqua-deep, 0.45);
+    }
+  }
+
+  h3 {
+    margin: 0 0 0.75rem;
+    color: $primary;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    @include heading-font;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    margin: 0;
+    color: $charcoal;
+    font-size: 0.925rem;
+    line-height: 1.7;
+    @include body-font;
+  }
+
+  // Question icon
+  &__question-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba($secondary, 0.1);
+    border-radius: 50%;
+    color: $secondary;
+    font-size: 0.85rem;
+    margin-bottom: 0.75rem;
+    i {
+      margin-right: 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .calculators {
+    // Stack the cards one under the other
+    &-grid,
+    &__grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      grid-template-columns: none;
+      gap: 1rem;
+      width: 100%;
+      margin-top: 1.25rem;
+    }
+  }
+
+  // Compact square cards. The 340px limit sits on the stack, not the card:
+  // with aspect-ratio a card's max-width would also cap its height and
+  // squeeze the button against the bottom edge.
+  .calculators-grid,
+  .calculators__grid {
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .calculator-card {
+    width: 100%;
+    flex: 0 0 auto;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0;
+    padding: 1.25rem 1.25rem 1.5rem;
+    border-radius: 32px;
+    justify-content: center;
+
+    .calculator-icon {
+      margin-bottom: 0.75rem;
+      font-size: 2rem;
+
+      i {
+        width: 64px;
+        height: 64px;
+        line-height: 64px;
+      }
+    }
+
+    .calculator-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .calculator-desc {
+      flex-grow: 0;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .calculator-footer {
+      margin-top: 0;
+
+      .btn {
+        padding: 0.7rem 1.25rem;
+        font-size: 0.8rem;
+        white-space: nowrap;
+      }
+    }
+  }
+
+  .calculator-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    align-self: flex-start;
+    margin-bottom: 0.75rem;
+    padding: 0.35rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .calculator-icon {
+    margin-bottom: 1rem;
+  }
+
+  .calculator-desc {
+    margin-bottom: 1rem;
+  }
+
+  .calculator-footer {
+    margin-top: auto;
+    width: 100%;
+  }
+
+  .calculator-hero {
+    min-height: 40vh;
+
+    &__inner {
+      padding: 2.5rem 1.25rem;
+    }
+
+    &__summary {
+      font-size: 1rem;
+    }
+
+    &__swash--one {
+      right: -34%;
+    }
+
+    &__swash--two,
+    &__swash--three {
+      opacity: 0.65;
+    }
+  }
+
+  .calculator-guide {
+    padding: 2.5rem 0 2rem;
+
+    &__intro {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+
+  .calculator-faq {
+    padding-bottom: 3.25rem;
+
+    &__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// ── Own calculators (replace the ooba iframes) ──
+// Scoped under .calculator-guide so its h2/p rules don't override these.
+.calculator-guide .lb-calc {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  overflow: hidden;
+  border: 1px solid rgba($navy, 0.1);
+  border-radius: 14px;
+  background: $white;
+  box-shadow: 0 18px 45px rgba($navy, 0.1);
+
+  @media (max-width: 991px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  &__form {
+    padding: 2.25rem;
+
+    @media (max-width: 575px) {
+      padding: 1.5rem 1.25rem;
+    }
+  }
+
+  &__heading {
+    margin-bottom: 1.5rem;
+    color: $navy;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  &__field {
+    margin-bottom: 1.25rem;
+
+    label {
+      display: block;
+      margin-bottom: 0.2rem;
+      color: $navy;
+      font-weight: 700;
+    }
+  }
+
+  fieldset.lb-calc__field {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: 0.5rem;
+    color: $navy;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  // Pill-style radio buttons
+  &__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+
+    label {
+      margin: 0;
+      cursor: pointer;
+    }
+
+    input {
+      position: absolute;
+      opacity: 0;
+    }
+
+    span {
+      display: inline-block;
+      padding: 0.6rem 1.25rem;
+      border: 1px solid rgba($navy, 0.18);
+      border-radius: 999px;
+      background: $soft-aqua;
+      color: $navy;
+      font-weight: 600;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+    }
+
+    input:checked + span {
+      border-color: $navy;
+      background: $navy;
+      color: $white;
+    }
+
+    input:focus-visible + span {
+      box-shadow: 0 0 0 3px rgba($aqua, 0.35);
+    }
+  }
+
+  &__optional {
+    color: $slate;
+    font-weight: 500;
+  }
+
+  &__hint {
+    margin: 0 0 0.5rem;
+    color: $slate;
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  &__input {
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba($navy, 0.18);
+    border-radius: 8px;
+    background: $soft-aqua;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:focus-within {
+      border-color: $aqua-deep;
+      box-shadow: 0 0 0 3px rgba($aqua, 0.25);
+    }
+
+    span {
+      padding: 0 0.85rem;
+      color: $navy;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      flex: 1;
+      min-width: 0;
+      padding: 0.75rem 0.85rem;
+      border: 0;
+      background: transparent;
+      color: $navy;
+      font-size: 1.05rem;
+      font-weight: 600;
+      outline: none;
+    }
+
+    &--rand input {
+      padding-left: 0;
+    }
+
+    &--pct input {
+      padding-right: 0;
+    }
+  }
+
+  &__result {
+    display: flex;
+    flex-direction: column;
+    padding: 2.25rem;
+    background: linear-gradient(160deg, $navy 0%, darken($navy, 6%) 100%);
+    color: $white;
+
+    @media (max-width: 575px) {
+      padding: 1.75rem 1.25rem;
+    }
+  }
+
+  &__result-label {
+    margin-bottom: 0.35rem;
+    color: $champagne;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__result-value {
+    margin-bottom: 1.5rem;
+    color: $champagne;
+    font-family: "Montserrat", sans-serif;
+    font-size: clamp(2.1rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  &__breakdown {
+    margin: 0 0 1.25rem;
+    border-top: 1px solid rgba($champagne, 0.35);
+
+    div {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 0;
+      border-bottom: 1px solid rgba($white, 0.12);
+    }
+
+    dt {
+      color: rgba($white, 0.8);
+      font-weight: 500;
+    }
+
+    dd {
+      margin: 0;
+      color: $white;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+  }
+
+  &__group {
+    margin: 0.5rem 0 0.25rem;
+    color: $champagne;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  &__breakdown .lb-calc__subtotal {
+    dt,
+    dd {
+      color: $champagne;
+      font-weight: 700;
+    }
+  }
+
+  &__result sup {
+    color: $champagne;
+  }
+
+  &__note {
+    color: $white;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  &__disclaimer {
+    margin: auto 0 0;
+    padding-top: 1rem;
+    color: rgba($white, 0.6);
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+}
+
+// Smaller heading inside the intro card (beats .calculator-guide h2)
+.calculator-guide .calculator-guide__card h2 {
+  font-size: clamp(1.35rem, 2.2vw, 1.6rem);
+}
+
+// Highlights card: navy with champagne gold copy, to match the results panel
+.calculator-guide .calculator-guide__list {
+  align-self: stretch;
+  padding: 1.75rem 2rem;
+  background: linear-gradient(160deg, $navy 0%, darken($navy, 6%) 100%);
+  border: 0;
+  border-radius: 10px;
+
+  li {
+    color: $champagne;
+  }
+
+  i {
+    color: $aqua;
+  }
+}
+
+// Pre-approval button centred under the calculator
+.lb-calc-cta {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+// Footnotes under a calculator
+.calculator-guide .lb-calc-notes {
+  margin-top: 1.5rem;
+  padding: 1.5rem 2rem;
+  background: $white;
+  border: 1px solid rgba($navy, 0.1);
+  border-radius: 10px;
+
+  p {
+    margin-bottom: 0.5rem;
+    color: $slate;
+    font-size: 0.88rem;
+    line-height: 1.55;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  strong {
+    color: $navy;
+  }
+}

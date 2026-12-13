@@ -1,0 +1,90 @@
+// ── Global Button Styles ────────────────────────────────
+// Single source of truth for all buttons across the site.
+
+.btn {
+  @include heading-font;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+  display: inline-block;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 50px;
+  padding: 0.75rem 1.75rem;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  position: relative;
+  overflow: hidden;
+
+  // White light swish overlay (hidden by default)
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.25) 40%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0.25) 60%,
+      transparent
+    );
+    transition: left 0.5s ease;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+
+    // Trigger the white light swish
+    &::before {
+      left: 100%;
+    }
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+// ── Sizes ──
+.btn-xl {
+  padding: 0.85rem 2rem;
+  font-size: 1rem;
+}
+
+// ── Variants ──
+.btn-primary {
+  // Aqua fill + navy text (white on aqua fails contrast)
+  background: $aqua;
+  color: $navy;
+  border-color: transparent;
+  box-shadow: 0 12px 24px rgba($aqua, 0.25);
+
+  &:hover,
+  &:focus {
+    background: $aqua-deep;
+    border-color: transparent;
+    color: $white;
+  }
+}
+
+// Secondary buttons: transparent, navy border + navy text
+.btn-outline-primary,
+.btn-outline {
+  background-color: transparent;
+  color: $navy;
+  border: 2px solid $navy;
+
+  &:hover,
+  &:focus {
+    background-color: $navy;
+    border-color: $navy;
+    color: $white;
+  }
+}

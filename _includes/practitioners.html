@@ -1,0 +1,73 @@
+<!-- practitioners.html : Property Practitioners partner page -->
+{% assign pp = site.data.sitetext.practitioners %}
+{% capture partner_wa %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.practitioner_message }}{% endcapture %}
+{% capture refer_wa %}https://wa.me/{{ site.contact.whatsapp }}?text={{ site.contact.referral_message }}{% endcapture %}
+
+<section class="calculator-hero lb-pp-hero">
+  <div class="calculator-hero__inner">
+    <p class="calculator-hero__eyebrow">{{ pp.eyebrow }}</p>
+    <h1>{{ pp.title }}</h1>
+    <p class="calculator-hero__summary">{{ pp.text }}</p>
+    <div class="lb-pp-hero__actions">
+      <a class="btn btn-primary btn-xl" href="{{ partner_wa }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Become a Partner</a>
+      <a class="btn lb-pp-btn-light btn-xl" href="#refer-a-buyer">Refer a Buyer</a>
+    </div>
+  </div>
+</section>
+
+<section class="lb-pp lb-pp-benefits" id="partner-with-us" aria-labelledby="pp-benefits-title">
+  <h2 id="pp-benefits-title">{{ pp.benefits_title }}</h2>
+  <div class="lb-pp-benefits__grid">
+    {%- for b in pp.benefits -%}
+    <div class="lb-pp-benefit">
+      <span class="lb-pp-benefit__icon" aria-hidden="true"><i class="{{ b.icon }}"></i></span>
+      <h3>{{ b.title }}</h3>
+      <p>{{ b.text }}</p>
+    </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+<section class="lb-pp lb-pp-how" aria-labelledby="pp-how-title">
+  <div class="lb-pp-how__card">
+    <div class="lb-pp-how__media">
+      <img src="{{ pp.image | relative_url }}" alt="{{ pp.image_alt }}" loading="lazy">
+    </div>
+    <div class="lb-pp-how__body">
+      <h2 id="pp-how-title">{{ pp.steps_title }}</h2>
+      <ol class="lb-pp-steps">
+        {%- for st in pp.steps -%}
+        <li>
+          <span class="lb-pp-steps__num" aria-hidden="true">0{{ forloop.index }}</span>
+          <div><h3>{{ st.title }}</h3><p>{{ st.text }}</p></div>
+        </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="lb-pp lb-pp-resources" aria-labelledby="pp-res-title">
+  <div class="lb-pp-resources__card">
+    <h2 id="pp-res-title">{{ pp.resources_title }}</h2>
+    <ul class="lb-checklist lb-checklist--split" style="--rows: 2;">
+      {%- for r in pp.resources -%}<li><i class="fas fa-check" aria-hidden="true"></i><span>{{ r }}</span></li>{%- endfor -%}
+    </ul>
+    <p class="lb-pp-resources__links">
+      <a href="/#documents">See the document checklists</a> &middot;
+      <a href="/#calculators">Open the calculators</a>
+    </p>
+  </div>
+</section>
+
+<section class="lb-pp lb-pp-refer" id="refer-a-buyer" aria-labelledby="pp-refer-title">
+  <div class="lb-pp-refer__band">
+    <h2 id="pp-refer-title">{{ pp.refer_title }}</h2>
+    <p>{{ pp.refer_text }}</p>
+    <div class="lb-pp-refer__actions">
+      <a class="btn btn-primary btn-xl" href="{{ refer_wa }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Refer a Buyer on WhatsApp</a>
+      <a class="btn lb-pp-btn-light btn-xl" href="mailto:{{ site.contact.email }}?subject=Buyer%20referral%20from%20a%20property%20practitioner"><i class="fas fa-envelope" aria-hidden="true"></i> Refer by Email</a>
+    </div>
+    <p class="lb-pp-refer__note">Or call Keanon on <a href="tel:{{ site.contact.phone_intl }}">{{ site.contact.phone }}</a></p>
+  </div>
+</section>

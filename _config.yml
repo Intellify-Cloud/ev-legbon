@@ -28,7 +28,7 @@ logo:
   path_light: /assets/img/logo/logo-white.png
   alt: Legacy Bonds
 
-social_image: /assets/img/social/social_916x509.jpg
+social_image: /assets/img/social/social_916x509.jpg?v=20261214
 
 exclude:
   - node_modules

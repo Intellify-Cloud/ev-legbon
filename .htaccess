@@ -1,5 +1,21 @@
-# Legacy Bonds - Apache settings (xneelo)
+# Legacy Bonds - Apache / LiteSpeed settings
 ErrorDocument 404 /404.html
 
 # Serve /about as /about/ etc.
 DirectorySlash On
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One address for every page: https and no "www"
+  # (matches the canonical links and sitemap, so Google sees one copy)
+  RewriteCond %{HTTPS} !=on [OR]
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://legacybonds.co.za/$1 [R=301,L]
+
+  # Old calculator pages that were taken down: send visitors and Google
+  # to the closest page that still exists
+  RewriteRule ^deposit-savings-calculator/?$ /affordability-calculator/ [R=301,L]
+  RewriteRule ^amortisation-calculator/?$ /bond-calculator/ [R=301,L]
+  RewriteRule ^additional-payment-calculator/?$ /bond-calculator/ [R=301,L]
+</IfModule>

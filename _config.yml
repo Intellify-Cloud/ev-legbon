@@ -10,8 +10,6 @@ description: Free bond origination and home loan pre-approval in South Africa. O
 author: Legacy Bonds
 
 
-collections:
-  portfolio:
 
 markdown: kramdown
 
@@ -28,7 +26,7 @@ logo:
   path_light: /assets/img/logo/logo-white.png
   alt: Legacy Bonds
 
-social_image: /assets/img/social/social_916x509.jpg?v=20261214
+social_image: /assets/img/social/social_916x509.jpg?v=20261214b
 
 exclude:
   - node_modules
@@ -42,26 +40,6 @@ exclude:
   - scratch/**
   # Source files kept in the repo but not used by the live site (keeps the upload small)
   - assets/CNAME
-  - assets/img/portfolio
-  - assets/img/team/office-hours.png
-  - assets/img/team/office-hours_blue.png
-  - "assets/img/team/Keanon Apollos.jpeg"
-  - assets/img/hero/hero-box.jpg
-  - assets/img/hero/hero-box-focus.jpg
-  - assets/img/hero/hero-girls-dancing.png
-  - assets/img/hero/hero-cover.jpg
-  - assets/img/hero/hero-cover-mobile.jpg
-  - assets/img/hero/hero-family.png
-  - assets/img/hero/hero-family2.png
-  - assets/img/practitioners
-  - assets/img/services/for-home-buyers.jpeg
-  - assets/img/pdf
-  - assets/img/services/stepes_v2.jpg
-  - assets/img/services/steps.png
-  - assets/img/services/stepsdudemax.png
-  - assets/img/services/dragon-scales.png
-  - assets/img/services/diagonal-stripes.svg
-  - assets/img/services/subtle-prism.png
 
 # Dotfiles are skipped by default; .htaccess must be uploaded (404 page on Apache/xneelo)
 include:
